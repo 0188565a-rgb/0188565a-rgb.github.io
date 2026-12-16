@@ -914,6 +914,56 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
   .brand{margin-right:0;width:100%;justify-content:center}
   .site-nav .nav-links{flex-wrap:wrap;justify-content:center}
 }
+
+/* ---------- Book Library ---------- */
+.site-nav a.nav-item{white-space:nowrap}
+@media (max-width:1240px){.site-nav a.nav-item{padding:8px 7px;font-size:.84rem}}
+.book-search-wrap{position:relative;max-width:640px}
+.book-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:50;background:var(--surface-2);border:1.5px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-height:min(70vh,560px);overflow-y:auto}
+.book-suggest[hidden]{display:none}
+.book-suggest-head{padding:10px 16px 6px;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text)}
+.book-suggest-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 14px;background:transparent;border:none;border-top:1px solid var(--line);color:var(--ink)}
+.book-suggest-item.active,.book-suggest-item:hover{background:rgba(232,194,104,.12)}
+.book-suggest-item img,.book-cover-fallback{width:42px;height:56px;flex:0 0 auto;object-fit:cover;border-radius:6px;background:var(--surface-3)}
+.book-cover-fallback{display:grid;place-items:center;color:var(--gold-bright);font-size:1.3rem}
+.book-suggest-main{flex:1;min-width:0}
+.book-suggest-title{font-weight:800;line-height:1.35;display:block;overflow-wrap:anywhere}
+.book-suggest-title mark{background:var(--gold);color:#241a02;border-radius:3px;padding:0 2px}
+.book-suggest-meta{display:block;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+.book-badge{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(47,174,141,.14);border:1px solid rgba(47,174,141,.35);color:#6fe0bb;font-size:.72rem;font-weight:700}
+.book-suggest-actions{display:flex;gap:7px;flex:0 0 auto}
+.book-mini-btn{min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;color:var(--gold-bright);font-weight:800;font-size:.85rem}
+.book-mini-btn.dl{background:linear-gradient(135deg,var(--gold-bright),#c2912f);color:#2c1f04;border-color:transparent}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:20px;margin-top:8px}
+.book-card{background:linear-gradient(165deg,var(--surface-2),var(--surface) 55%);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease,box-shadow .2s ease}
+.book-card:hover{border-color:var(--line-strong)}
+.book-card.highlight{border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(240,205,126,.55),var(--shadow)}
+.book-cover{position:relative;aspect-ratio:3/3.4;background:var(--surface-3);display:grid;place-items:center;color:var(--gold-bright);font-size:2.6rem}
+.book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.book-body h3{margin:0;font-size:1rem;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.book-author{margin:0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.book-meta{margin:0;color:var(--faint);font-size:.83rem;font-family:var(--mono)}
+.book-badges{display:flex;flex-wrap:wrap;gap:6px}
+.book-actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:8px}
+.book-read-btn,.book-dl-btn{min-height:46px;padding:10px 12px;border-radius:12px;font-weight:800;font-size:.9rem}
+.book-read-btn{border:1.5px solid var(--line-strong);background:transparent;color:var(--gold-bright)}
+.book-dl-btn{border:1.5px solid transparent;background:linear-gradient(135deg,var(--gold-bright),#c2912f);color:#2c1f04}
+.book-more-wrap{text-align:center;margin-top:28px}
+.book-notice{margin:16px 0 0;padding:13px 16px;border:1px solid rgba(232,194,104,.5);border-radius:14px;background:var(--gold-soft);color:#f3e5c3;font-size:.93rem}
+.book-notice[hidden]{display:none}
+.book-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;width:min(480px,calc(100% - 32px));background:var(--surface-2);border:1.5px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px}
+.book-toast[hidden]{display:none}
+.book-toast p{margin:0 0 10px;font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.book-progress{height:10px;border-radius:999px;background:rgba(234,255,246,.12);overflow:hidden}
+.book-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold-bright));transition:width .2s ease}
+.book-reader{position:fixed;inset:0;z-index:80;background:rgba(2,8,6,.88);display:flex;flex-direction:column;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.book-reader[hidden]{display:none}
+.book-reader-head{display:flex;align-items:center;gap:12px;max-width:1100px;width:100%;margin:0 auto 12px}
+.book-reader-head h3{margin:0;flex:1;font-size:1.05rem;overflow-wrap:anywhere}
+.book-reader iframe{flex:1;width:100%;max-width:1100px;margin:0 auto;border:1px solid var(--line-strong);border-radius:14px;background:#fff;min-height:0}
+@media (max-width:560px){.book-grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:14px}.book-suggest-item{align-items:flex-start}.book-suggest-actions{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.book-card,.book-progress-bar{transition:none}}
 </style>
 </head>
 <body>
@@ -929,6 +979,7 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
     <div class="nav-links">
     <a class="nav-item" href="#about">About</a>
     <a class="nav-item apps-link" href="#apps">My Apps</a>
+    <a class="nav-item" href="#books">Books</a>
     <a class="nav-item mail-link" href="#smart-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Smart Mail</a>
     <a class="nav-item" href="#work">Skills</a>
     <a class="nav-item" href="#journey">Journey</a>
@@ -1309,6 +1360,36 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
     </div>
   </section>
 
+
+  <!-- Book Library -->
+  <section id="books" class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-index" aria-hidden="true">০২ক</span>
+      <div>
+        <h2><span class="only-en">Book Library</span><span class="only-bn bn" lang="bn">বইয়ের লাইব্রেরি</span></h2>
+        <p><span class="only-en">100 classic Islamic books — read them right here on this website, or download them directly to your device. Search in English or Bengali, by title, author or category.</span><span class="only-bn bn" lang="bn">১০০টি ধ্রুপদি ইসলামি বই — এই ওয়েবসাইটেই পড়ুন, অথবা সরাসরি ডিভাইসে ডাউনলোড করুন। ইংরেজি বা বাংলায় বইয়ের নাম, লেখক বা বিভাগ লিখে খুঁজুন।</span></p>
+      </div>
+    </div>
+    <div class="search-box book-search-wrap">
+      <label for="bookSearch">Search books</label>
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="bookSearch" type="search" placeholder="Search books by title, author or category..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="bookSuggest" aria-autocomplete="list">
+        <button class="clear-search" type="button" id="clearBookSearch" aria-label="Clear book search" hidden>✕</button>
+      </div>
+      <div class="book-suggest" id="bookSuggest" role="listbox" hidden></div>
+    </div>
+    <p class="book-notice" id="bookNotice" role="status" hidden></p>
+    <p class="catalog-count" id="bookCount" aria-live="polite" style="margin-top:18px"></p>
+    <div class="book-grid" id="bookGrid"></div>
+    <div class="no-results" id="bookNoResults" hidden>
+      <p><strong><span class="only-en">No matching books found</span><span class="only-bn bn" lang="bn">কোনো মিল থাকা বই পাওয়া যায়নি</span></strong>
+      <span class="only-en">Try another title, author or category — in English or Bengali.</span><span class="only-bn bn" lang="bn">অন্য নাম, লেখক বা বিভাগ দিয়ে চেষ্টা করুন — ইংরেজি বা বাংলায়।</span></p>
+      <button class="reset-filters" type="button" id="bookShowAll"><span class="only-en">Show All Books</span><span class="only-bn bn" lang="bn">সব বই দেখান</span></button>
+    </div>
+    <div class="book-more-wrap"><button class="reset-filters" type="button" id="bookShowMore"><span class="only-en">Show more books</span><span class="only-bn bn" lang="bn">আরও বই দেখান</span></button></div>
+  </section>
+
   <!-- Smart Mail: link to the public Smart Mail website -->
   <section id="smart-mail" class="wrap">
     <div class="sec-head reveal">
@@ -1618,6 +1699,7 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
     <span><strong>Omar Faruk</strong> <span class="bn" lang="bn">(ওমর ফারুক)</span> · Satkhira, Bangladesh</span>
     <nav aria-label="Footer">
       <a href="#apps">My Apps</a>
+      <a href="#books">Books</a>
       <a href="#smart-mail">Smart Mail</a>
       <a href="#about">About</a>
       <a href="#future">Future Plans</a>
@@ -1674,6 +1756,10 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
       "Student · Developer · Designer": "ছাত্র · ডেভেলপার · ডিজাইনার",
       "About": "সম্পর্কে",
       "My Apps": "আমার অ্যাপসমূহ",
+      "Books": "বইসমূহ",
+      "Search books by title, author or category...": "বইয়ের নাম, লেখক বা বিভাগ লিখে খুঁজুন...",
+      "Search books": "বই খুঁজুন",
+      "Clear book search": "বই খোঁজা মুছুন",
       "Skills": "দক্ষতা",
       "Journey": "যাত্রা",
       "Future Plans": "ভবিষ্যৎ পরিকল্পনা",
@@ -2148,5 +2234,252 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
 })();
 </script>
 
+
+<div class="book-toast" id="bookToast" role="status" aria-live="polite" hidden>
+  <p id="bookToastText"></p>
+  <div class="book-progress" aria-hidden="true"><div class="book-progress-bar" id="bookProgressBar"></div></div>
+</div>
+<div class="book-reader" id="bookReader" role="dialog" aria-modal="true" aria-labelledby="bookReaderTitle" hidden>
+  <div class="book-reader-head">
+    <h3 id="bookReaderTitle"></h3>
+    <button class="book-mini-btn dl" type="button" id="bookReaderDownload">⬇ <span class="only-en">Download</span><span class="only-bn bn" lang="bn">ডাউনলোড</span></button>
+    <button class="book-mini-btn" type="button" id="bookReaderClose" aria-label="Close reader">✕</button>
+  </div>
+  <iframe id="bookReaderFrame" title="Book reader"></iframe>
+</div>
+<script>
+(function(){
+"use strict";
+/* Book Library. telegramBotToken must NEVER be a real token in this public
+   page: a real token belongs in a private backend/admin that hands the
+   browser a short-lived file URL. Leave empty here. */
+window.BOOK_LIBRARY_CONFIG = window.BOOK_LIBRARY_CONFIG || { telegramBotToken: "" };
+var CAT_BN={"Quran/Tafsir":"কুরআন ও তাফসির","Seerah":"সিরাত","Fiqh":"ফিকহ","Islamic Studies":"ইসলামি শিক্ষা"};
+var CAT_TAGS={"Quran/Tafsir":"quran koran tafsir কুরআন তাফসির কোরআন","Seerah":"seerah sirah prophet muhammad সিরাত নবী মুহাম্মদ জীবনী","Fiqh":"fiqh law ফিকহ মাসআলা","Islamic Studies":"islam islamic ইসলাম ইসলামি"};
+var LANG={"ben":["Bengali","বাংলা","bangla bengali বাংলা বাঙলা"],"eng":["English","ইংরেজি","english ইংরেজি"],"urd":["Urdu","উর্দু","urdu উর্দু"],"ara":["Arabic","আরবি","arabic আরবি"]};
+var RAW=[["Koran-tattwa","Chakraborty,trailokyanath","Quran/Tafsir","ben","1919",4.9,"in.ernet.dli.2015.357301","2015.357301.Koran-Tattwa.pdf"],["Islam-darpan Ed. 1st","Saiyad, Abdul Agfar","Islamic Studies","ben","1903",5.1,"in.ernet.dli.2015.357230","2015.357230.Islam-Darpan-.pdf"],["Reign Of Hindu And Muslim Kings And Advent Of British Rule","Dutta, Kedar Nath","Islamic Studies","ben","1859",10.8,"in.ernet.dli.2015.336586","2015.336586.Reign-Of.pdf"],["Hajarater Janmakahini, Balya-lila, Mahatmya-katha, Paygambari-prapti O Islam-prachar","Haque, Mojammel","Islamic Studies","ben","1916",6.0,"in.ernet.dli.2015.454143","2015.454143.Hajarater-Janmakahini.pdf"],["Islam","Dutta, Dwijadas","Islamic Studies","ben","1927",7.0,"in.ernet.dli.2015.357228","2015.357228.Islam.pdf"],["Muktimantre Muslim-nari","Modabber,mohammad","Islamic Studies","ben","1915",5.3,"in.ernet.dli.2015.324421","2015.324421.Muktimantre-Muslim-nari.pdf"],["Islam-sar-sangraha Ed. 1st","Mohammod, Golam.","Islamic Studies","ben","1913",2.8,"in.ernet.dli.2015.316782","2015.316782.Islam-sar-sangraha-.pdf"],["ছহি বড় সোনাভান","ছৈয়দ হামজা মরহুম","Islamic Studies","ben","1917",2.0,"dli.ministry.01247","21477.182%20Nb%20917.6_text.pdf"],["Islam-bijay Ed. 1st","Mohammad, Ishak","Islamic Studies","ben","1911",2.6,"in.ernet.dli.2015.357229","2015.357229.Islam-Bijay-.pdf"],["Islam Gatha","Ali, Sekh Mohammad Edrish","Islamic Studies","ben","1914",1.0,"in.ernet.dli.2015.338724","2015.338724.Islam-Gatha.pdf"],["Koran Sharif - Vol.2 কোরাণ শরিফ - খন্ড ২","Mohammed, Hazarat","Quran/Tafsir","ben","1884",11.8,"dli.bengal.10689.5825","10689.5825_text.pdf"],["Koran Sharif - Vol.3 কোরাণ শরিফ - খন্ড ৩","Mohammed, Hazarat","Quran/Tafsir","ben","1885",13.0,"dli.bengal.10689.5826","10689.5826_text.pdf"],["ফেরকাতোন নাজিন (Firqatun Najin)","আল্লামা রুহুল আমিন বসিরহাটি (Allama Ruhul Amin Boshirhati)","Islamic Studies","ben","1925",3.3,"20251115_20251115_1057","ফিরকাতুন নাজীন_text.pdf"],["The Holy Quran","Sen, Girishchandra Tr.","Quran/Tafsir","ben","1907",68.0,"in.ernet.dli.2015.265841","2015.265841.The-Holy.pdf"],["Koran Sharif (কোর্‌-আন্‌ শরীফ)","Bhai Girishchandra Sen (ভাই গিরিশ চন্দ্র সেন)","Quran/Tafsir","ben","1907",75.7,"KoranSharifBhaiGirishchandraSen","Koran-Sharif-Bhai-Girishchandra-Sen_text.pdf"],["Koran Sharif Ed. 1st","Sen, Girish Chandra Tr.","Quran/Tafsir","ben","1907",64.0,"in.ernet.dli.2015.356313","2015.356313.Koran-Sharif.pdf"],["Philosophy In Islam TJBoer Urdu","Darul Talif-Wa-Tarjuma Jamia Osmania","Islamic Studies","urd","1925",5.6,"philosophyinislamtjboerurdu","Philosophy-in-Islam_TJBoer_Urdu_text.pdf"],["Tabayeen Il Kalam Fi Tafseer E Tourat Wal Injeel Ala Millat Il Islam Vol 1 And 2","Shekh Muhammad Qasim","Islamic Studies","urd","1861",20.6,"in.ernet.dli.2015.375431","2015.375431.Tabayeen-Il.pdf"],["Tareeq Uroj O Islam","Ibni Essar Al Jazri","Islamic Studies","urd","1901",20.9,"in.ernet.dli.2015.498472","2015.498472.Tareeq-Uroj.pdf"],["Talimat-e-quran","Aslam Jairapuri Mohammad","Quran/Tafsir","urd","1914",15.6,"in.ernet.dli.2015.296712","2015.296712.Talimat-e-quran.pdf"],["Islam Aur Zabt E Wiladat","Syed Abul Ala Moududi","Islamic Studies","urd","1913",4.8,"in.ernet.dli.2015.375638","2015.375638.Islam-Aur.pdf"],["Ahmed Ibn Hanbal and the Mihna : a biography of the Imam including an account of the Mohammedan Inquisition called the Mihna, 218-234 A.H","Patton, Walter Melville, 1863-1928","Seerah","eng","1897",12.4,"ahmedibnhanbalan00pattuoft","ahmedibnhanbalan00pattuoft.pdf"],["ʻUlamā-yi salaf : yaʻnī guzashtah ʻulamā-yi Islām ke ḥālāt men̲ voh tārīk̲h̲ī kitāb jo Muḥammad Ḥabibur Raḥmān K̲h̲ān Shervānī ne Nadvatul ʻUlamāʼ ke chauṭhe sālānah jalse 1314 maqām Meraṭh men̲ pesh kī.","Sherwani, Muhammad Habibur Rahman Khan","Islamic Studies","urd","1921",8.6,"ulamyisalafyangu00sher","ulamyisalafyangu00sher.pdf"],["Muqaddima Ibn E Khaldun URDU 1919 Edition . مقد مہ ابن خلد ون ،، اردو ؕ ۔ مکمل","Allama Sasd Hasan Khan Yousfi .. مترجم ،،، مولانا سعد حسن خان یوسفی","Islamic Studies","urd","1919",22.4,"muqaddima-ibn-e-khaldun-urdu-1919-edition-.","Muqaddima  Ibn e Khaldun  URDU 1919 Edition .   مقد مہ  ابن  خلد ون  ،، اردو ؕ ۔ مکمل.pdf"],["Kitb Ma'din al-javhir","Qutbuddn Khn ibn Muuddn Khn ibn Shh j","Islamic Studies","urd","1854",10.1,"kitbmadinaljavhi00qutb","kitbmadinaljavhi00qutb.pdf"],["Tarteeb Ul Quran Tarjuma","Munshi Muhammad Khaleel Ur Rahman","Quran/Tafsir","urd","1906",2.2,"in.ernet.dli.2015.374771","2015.374771.Tarteeb-Ul.pdf"],["Concordantiae Corani Arabicae : Ad literarum ordinem et verborum radices","Flügel, Gustav","Islamic Studies","urd","1842",18.3,"dli.ministry.11433","E02071_Concordantiae_Corani_Arabicae.pdf"],["Manzum Tarjuma Quran E Majeed","Agha Shaer Ghzalbash Dehlavi","Quran/Tafsir","urd","1915",5.5,"in.ernet.dli.2015.374820","2015.374820.Manzum-Tarjuma.pdf"],["Pardah","Sultan Jahan Begam, Nawab of Bhopal, 1858-1930","Islamic Studies","urd","1910",11.3,"pardahsu00sult","pardahsu00sult.pdf"],["The historical development of the Quran","Sell, Edward, 1839-1932","Quran/Tafsir","urd","1902",17.0,"historicaldevelo00sell","historicaldevelo00sell.pdf"],["Saulat I Afghani By Muhammad Zardar Khan Published In 1876 Complete Book","Muhammad Zardar Khan","Seerah","urd","1876",23.2,"SaulatIAfghaniByMuhammadZardarKhanPublishedIn1876CompleteBook","Saulat-i-Afghani - by Muhammad Zardar Khan - Published in 1876 - Complete book_text.pdf"],["Hidayat Ul Islam","Amanatullah","Islamic Studies","urd","1819",6.8,"in.ernet.dli.2015.375108","2015.375108.Hidayat-Ul.pdf"],["Tareekh Ibne Khaldun Vol 8 Urdu 1924 Edition ,,, تاریخ ابن خلدون ؕؕ اردو","Abd ar Rahman ibn Muḥammad ibn Khaldūn .","Islamic Studies","urd","1923",15.5,"tareekh-ibne-khaldun-vol-8-urdu-1924-edition","Tareekh Ibne Khaldun  vol 8 urdu 1924 Edition ,,, تاریخ ابن خلدون  ؕؕ اردو.pdf"],["Jawahir Ul Quran","Imam Ali","Quran/Tafsir","urd","1860",5.2,"in.ernet.dli.2015.374732","2015.374732.Jawahir-Ul.pdf"],["Zau' al-shams","Muammad iddq asan, Nawab of Bhopal, 1832-1890","Islamic Studies","urd","1887",10.6,"zaualshams00muam","zaualshams00muam.pdf"],["Nubuvat Mas mau'd ke muta'alliq mubasah-i Shimlah k faialah","Muammad 'Umar, Shaikh","Islamic Studies","urd","1916",10.8,"nubuvatmasmaudke00muam","nubuvatmasmaudke00muam.pdf"],["Ganjinah Quran","Quran","Quran/Tafsir","urd","1907",7.5,"in.ernet.dli.2015.288891","2015.288891.Ganjinah-Quran.pdf"],["Tareekh Islam","S Zakir Husain Jafar","Islamic Studies","urd","1925",9.1,"in.ernet.dli.2015.415350","2015.415350.Tareekh-Islam.pdf"],["The Mohammedan dynasties: chronological and genealogical tables with historical introductions","Lane-Poole, Stanley, 1854-1931","Seerah","eng","1894",9.7,"mohammedandynast00lane","mohammedandynast00lane.pdf"],["Fihrist kutub-i 'Arab","Rampur, India. Library","Islamic Studies","urd","1902",23.8,"fihristkutubiara03ramp","fihristkutubiara03ramp.pdf"],["Mediaeval India under Mohammedan rule (A.D. 712-1764)","Lane-Poole, Stanley, 1854-1931","Seerah","eng","1903",10.4,"cu31924024066668","cu31924024066668.pdf"],["Misbahul Islam","Mohammad Zaki Fatahpuri","Islamic Studies","urd","1919",10.0,"in.ernet.dli.2015.415525","2015.415525.Misbahul-Islam_text.pdf"],["Sablul jinn","Sultan Jahan Begam, Nawab of Bhopal, 1858-1930","Islamic Studies","urd","1917",23.8,"sabluljinn00sult","sabluljinn00sult.pdf"],["Lekcar","Shibli Nu'mani, Muhammad, 1857-1914","Islamic Studies","urd","1901",10.0,"lekcarmuha00shibuoft","lekcarmuha00shibuoft.pdf"],["Dawa' al-qalb","Muammad iddq asan, Nawab of Bhopal, 1832-1890","Islamic Studies","urd","1887",11.1,"dawaalqalb00muam","dawaalqalb00muam.pdf"],["Gandhi Ko Dewat E Islam گاندھی کو اسلام کی دعوت","Khwaja Hasan Nizami","Islamic Studies","urd","1922",0.4,"GandhiKoDewatEIslam","Gandhi ko Dewat e Islam  گاندھی  کو اسلام کی دعوت .pdf"],["Kitb al-fiqh al-akbar","Ab anfah, d. 767 or 8, Qr al-Haraw, Al ibn Suln Muammad, d. 1605 or 6. Man al-azhar","Fiqh","ara","1909",15.8,"kitbalfiqhalakba00abanuoft","kitbalfiqhalakba00abanuoft.pdf"],["Rawḍat al-nāẓirīn","Watar, Amad ibn Muammad, d. 1572","Islamic Studies","ara","1888",12.3,"rawatalnirn00wata","rawatalnirn00wata.pdf"],["Mukhtaar Tadhkirat al-Qurub","Sharn, Abd al-Wahhb ibn Amad, 1493 (ca.)-1565 or 6, Ab al-Layth al-Samarquand, Nasr ibn Muammad; d.983? Quarrat al-'uyn wa-muffarrih al-qalb al-mahzn, Ibn Idrs, Amad 1758-1837. R al-Sunnah wa-r al-nufs al-muma'innah","Islamic Studies","ara","1900",17.6,"mukhtaartadhkira00sharuoft","mukhtaartadhkira00sharuoft.pdf"],["Iqtida' Al Sirat Al Mustaqim","who knows","Islamic Studies","ara","1900",11.4,"IqtidaAlSiratAlMustaqim","iqtida' al sirat al mustaqim.pdf"],["Risalat al-tawhid","Muammad Abduh, 1849-1905","Islamic Studies","ara","1906",7.5,"risalataltawhid00muamuoft","risalataltawhid00muamuoft.pdf"],["Thalth rasil","Maqrz, Amad ibn Al, 1364-1442. Shudhr al-uqd f dhikr al-nuqd. 1880 or 1881, Ibn al-Adm, Kaml Dn Umar ibn Amad, 1192-1262. Darr f dhikr al-dharr. 1880 or 1881, Yqt al-Mustaim, fl. 1298. Majmat ikam wa-db wa-akhbr wa-thr wa-ashr wa-fiqar muntakhabah. 1880 or 1881","Islamic Studies","ara","1880",4.4,"thalthrasil00maqruoft","thalthrasil00maqruoft.pdf"],["[Commentary on the Koran]","Baydawi, Abd Allah ibn Umar, d. 1286?","Quran/Tafsir","ara","1911",23.6,"commentaryonkora01bayduoft","commentaryonkora01bayduoft.pdf"],["Fiqh al-lisn","Karmat usain","Fiqh","ara","1915",16.9,"fiqhallisn01karmuoft","fiqhallisn01karmuoft.pdf"],["Safinat al-awliya","Dr Shikh, Prince, son of Shahjahan, Emperor of India, 1615-1659","Islamic Studies","ara","1853",13.1,"safinatalawliya00drsh","safinatalawliya00drsh.pdf"],["Salm al-akam 'alá Sawd al-a'am","Waf, Ibrhim ilm ibn usayn","Islamic Studies","ara","1895",10.1,"salmalakamalsa00wafiuoft","salmalakamalsa00wafiuoft.pdf"],["نشر المثاني Našr al-maṯānī","القادري, محمد بن الطيب (1712-1773), Qādirī, Muḥammad ibn al-Ṭayyib al- (1712-1773)","Islamic Studies","ara","1892",8.0,"BULAC.RES.MON.8.5561","BULAC_RES_MON_8_5561_text.pdf"],["The future of Islam","Blunt, Wilfrid Scawen, 1840-1922","Islamic Studies","eng","1882",9.0,"futureofislam00blunuoft","futureofislam00blunuoft_bw.pdf"],["Gharib Al Quran Fi Lughat Al Quran","Mirza Abul Fazl","Quran/Tafsir","ara","1925",7.4,"in.ernet.dli.2015.324048","2015.324048.Gharib-Al.pdf"],["Refinement Of Character Tahdhīb Al Akhlāq","Ibn Miskawayh","Islamic Studies","ara","1899",2.4,"ibn-miskawayh-refinement-of-character-tahdhib-al-akhlaq_202209","Ibn_Miskawayh_Refinement_of_Character_Tahdhīb_al-Akhlāq_text.pdf"],["Islam in India, or, The Qnn-i-Islam; the customs of the Musalmns of India; comprising a full and exact account of their various rites and ceremonies from the moment of birth to the hour of death","Jafar Sharif, Herklots, Gerhard Andreas, 1790-1834, Crooke, William, 1848-1923","Islamic Studies","eng","1921",23.1,"islaminindiaorqn00jafa","islaminindiaorqn00jafa.pdf"],["al-Shajarah al-Muḥammadīyah","Jawwānī, Muḥammad ibn Asʻad,1131-1192","Seerah","ara","1913",5.3,"McGillLibrary-rbsc_isl_al_shajarah_folio_BP768J3881913-2072","rbsc_isl_al_shajarah_folio_BP768J3881913.pdf"],["al-ib f fiqh al-lughah wa-sunan al-Arab f kalmih","Ibn Fris al-Qazwn, Amad, 10th cent","Fiqh","ara","1910",8.5,"alibffiqhallugha00ibnf","alibffiqhallugha00ibnf.pdf"],["thr al-anr wa-mubtakart al-afkr","asan, Amad al-Sharf","Islamic Studies","ara","1902",6.0,"thralanrwamubtak00asan","thralanrwamubtak00asan.pdf"],["Kitb al-tawd al-ladh huwa aqq Allh al al-abd","Muammad ibn Abd al-Wahhb, 1703 or 4-1792, Abd al-Ramn ibn al-asan, d1869, Qurrat Uyn al-muwaidn f taqq dawat al-anbiy al-mursaln","Islamic Studies","ara","1900",12.4,"kitbaltawdalladh00muamuoft","kitbaltawdalladh00muamuoft.pdf"],["Dalāʼil al-khayrāt","880-01Jazūlī, Muḥammad ibn Sulaymān,-1465, 880-04Būṣīrī, Sharaf al-Dīn Muḥammad ibn Saʻīd,1213?-1296?Burdah, 880-05Ibn al-Naḥwī, Yūsuf ibn Muḥammad,approximately 1041-1119 or 1120.Munfarijah","Fiqh","ara","1884",24.3,"McGillLibrary-rbsc_isl_dalail_al_khayrat_BP1833J391884-2057","rbsc_isl_dalail_al_khayrat_BP1833J391884_text.pdf"],["Kashf al-zunun","Haji Khalfah, d. 1658","Islamic Studies","ara","1835",39.2,"kashfalzunun02hajiuoft","kashfalzunun02hajiuoft.pdf"],["al-Aghani","Ab al-Faraj al-Ibahn, 897 or 8-967","Islamic Studies","ara","1905",42.5,"alaghani0406abaluoft","alaghani0406abaluoft.pdf"],["Moplah Rebellion, 1921","C. Gopalan Nair","Islamic Studies","eng","1923",8.0,"MoplahRebellion1921","Moplah rebellion, 1921.pdf"],["Islam in India, or The Q*an*un-i-Isl*am, the customs of the Musalm*ans of India, comprising a full and exact account of their various rites and ceremonies from the moment of birth to the hour of death","Sharif, Ja'far","Islamic Studies","eng","1921",23.2,"islaminindiaorqa00sharuoft","islaminindiaorqa00sharuoft.pdf"],["Islam and the Divine comedy","Asín Palacios, Miguel, 1871-1944","Islamic Studies","eng","1926",18.4,"islamdivinecomed0000asnp","islamdivinecomed0000asnp.pdf"],["The Prophet (1923)","Gibran Kahlil","Seerah","eng","1923",4.8,"in.ernet.dli.2015.536146","2015.536146.TheProphet1923.pdf"],["Gulshan i raz: the mystic rose garden of Sa'd ud din Mahmud Shabistari. The Persian text, with an English translation and notes, chiefly from the commentary of Muhammad bin Yahya Lahiji. By E.H. Whinfield","Shabestari, Mahmud ebn 'Abd al-Karim, d. ca. 1320, Lahiji, Mohammad ebn Yahya, fl. 1474, Whinfield, E. H. (Edward Henry), 1836-1922","Seerah","eng","1880",5.9,"gulshanirazmysti00shabuoft","gulshanirazmysti00shabuoft_bw.pdf"],["Mohammed and Islam","Goldziher, Ignácz, 1850-, Seelye, Kate Chambers, Mrs., tr","Seerah","eng","1917",19.4,"mohammedislam00gold","mohammedislam00gold_bw.pdf"],["Mohammed and the rise of Islam","Margoliouth, D. S. (David Samuel), 1858-1940","Seerah","eng","1905",21.9,"mohammedriseofis00margrich","mohammedriseofis00margrich_bw.pdf"],["The mystics of Islam","Nicholson, Reynold Alleyne, 1868-1945","Islamic Studies","eng","1914",3.3,"cu31924074296231","cu31924074296231.pdf"],["Muntakhabu -l Lubab Of Muhammad Hashim, Khafi Khan","Elliot H. M.","Seerah","eng","1877",5.0,"in.ernet.dli.2015.115996","2015.115996.Muntakhabu--l-Lubab-Of-Muhammad-Hashim-Khafi-Khan_text.pdf"],["The Origins Of The Islamic State Part II","Murgotten, Francis Clark","Islamic Studies","eng","1924",13.8,"originsoftheisla032520mbp","originsoftheisla032520mbp.pdf"],["Dar-ul-Islam : a record of a journey through ten of the Asiatic provinces of Turkey","Sykes, Mark, 1879-1919","Islamic Studies","eng","1904",19.0,"darulislamrecord00sykeuoft","darulislamrecord00sykeuoft_bw.pdf"],["The prophet","Gibran, Kahlil, 1883-1931","Seerah","eng","1923",7.7,"prophet00gibr_1","prophet00gibr_1.pdf"],["Mediaeval India under Mohammedan rule, 712-1764","Lane-Poole, Stanley, 1854-1931","Seerah","eng","1903",5.9,"medievalindiaun00lanegoog","medievalindiaun00lanegoog.pdf"],["Moslem schisms and sects (Al-Fark Bain al-Firak) ...","al-Baghdadi, Abu Mansur 'Abd al-Kahir b. Tahir, Seelye, Kate Chambers","Islamic Studies","eng","1920",12.5,"moslemschismssec01alba","moslemschismssec01alba_bw.pdf"],["Arabia: the cradle of Islam : studies in the geography, people and politics of the peninsula, with an account of Islam and mission work","Zwemer, Samuel Marinus, 1867-1952","Islamic Studies","eng","1900",18.4,"arabiacradleofis00zwem","arabiacradleofis00zwem_bw.pdf"],["Qanoon-e-Islam, or, The customs of the Mussulmans of India : comprising a full and exact account of their various rites and ceremonies from the moment of birth till the hour of death","Jaʻfar Sharīf","Islamic Studies","eng","1863",22.6,"qanooneislamorc00herkgoog","qanooneislamorc00herkgoog.pdf"],["The history of philosophy in Islam","Boer, Tjitze J. de, 1866-","Islamic Studies","eng","1903",11.0,"thehistoryofphil00boeruoft","thehistoryofphil00boeruoft.pdf"],["The influence of animism on Islam : an account of popular superstitions","Zwemer, Samuel Marinus, 1867-1952","Islamic Studies","eng","1920",15.0,"animismonislam00zwemuoft","animismonislam00zwemuoft.pdf"],["The preaching of Islam; a history of the propagation of the Muslim faith","Arnold, Thomas Walker, Sir, 1864-1930","Islamic Studies","eng","1913",23.7,"preachingofisla00arno","preachingofisla00arno_bw.pdf"],["Palace and mosque at Ukhaidir : a study in early Mohanmadan architecture","Bell, Gertrude Lowthian, 1868-1926","Islamic Studies","eng","1914",22.0,"palacemosqueatuk00belluoft","palacemosqueatuk00belluoft.pdf"],["The life of Mohammed; founder of the religion of Islam, and of the empire of the Saracens","Bush, George, 1796-1859","Seerah","eng","1831",23.8,"lifemohammed00bushuoft","lifemohammed00bushuoft.pdf"],["An apology for Mohammed and the Koran","Davenport, John, 1789-1877","Quran/Tafsir","eng","1882",8.4,"apologyformohamm00dave","apologyformohamm00dave_bw.pdf"],["Judaism and Islam. A prize essay","Geiger, Abraham, 1810-1874, Young, F. M","Seerah","eng","1898",6.4,"cu31924029170236","cu31924029170236.pdf"],["The new world of Islam","Stoddard, Lothrop, 1883-1950","Islamic Studies","eng","1921",13.9,"cu31924028561300","cu31924028561300.pdf"],["The faith of Islam","Sell, Edward, 1839-1932","Islamic Studies","eng","1880",19.6,"faithofislam00sell","faithofislam00sell_bw.pdf"],["The book of religion and empire, a semi-official defence and exposition of Islam","Ali ibn Rabban, al Tabari, d. ca. 864, Mingana, Alphonse, 1881-1937","Islamic Studies","eng","1922",15.6,"bookofreligionem00aliiuoft","bookofreligionem00aliiuoft.pdf"],["Masnavi i Maǹavi, the spiritual couplets of Maulána Jalálu-d'-Dín Muhammad i Rúmí","Jalāl al-Dīn Rūmī, Maulana, 1207-1273","Seerah","eng","1887",12.9,"cu31924026910251","cu31924026910251.pdf"],["Arabia; the cradle of Islam;","Zwemer, Samuel Marinus, 1867- [from old catalog]","Islamic Studies","eng","1900",17.7,"arabiacradleofis01zwem","arabiacradleofis01zwem_bw.pdf"],["The life of Mohammad the prophet of Allah","Dinet, Etienne, 1861-1929, Ben Ibrahim, Sliman","Seerah","eng","1918",19.8,"lifeofmohammadpr00dineuoft","lifeofmohammadpr00dineuoft.pdf"],["Mysticism and magic in Turkey; an account of the religious doctrines, monastic organisation, and ecstatic powers of the dervish orders","Garnett, Lucy Mary Jane, d. 1934","Islamic Studies","eng","1912",9.1,"mysticismmagicin00garn","mysticismmagicin00garn_bw.pdf"],["Mystics and saints of Islam","Field, Claud, 1863-1941","Islamic Studies","eng","1910",14.3,"mysticssaintsofi00fieluoft","mysticssaintsofi00fieluoft.pdf"],["Childhood in the Muslim world","Zwemer, Samuel Marinus, 1867-1952","Islamic Studies","eng","1915",13.0,"childhoodinmusl00zwem","childhoodinmusl00zwem_bw.pdf"]];
+/* Books 001-074: public Drive copies (Anyone with the link / Viewer)
+   so downloads stream in-page with progress. 075-100 keep Archive.org. */
+var DRIVE_FILE_IDS={1:"18mn6D3A8ajoBFAEYKUDFIy1WvVb12tRx",2:"1ZvrBP9OV7OzMFw6g7ilhckILw22I9BVO",3:"15aukkwlfBIfHymIH6SnYdn050_tQ_ZBT",4:"1TH4ch4fEGFZD2ox8g-FKTcbhKd_d1UDZ",5:"1poY5_iiOs_ede27-pSpLRQYXwLCOAf4m",6:"1MmEMuJM6FqCfpDTmfKFCNSdbdjh6dbni",7:"15GLjPbZN3yI1GsQDv8SSGmM3eBXvopn9",8:"1eCpspe4A_LmYqtDWg0nxzEIxB1_mCb4o",9:"1O7uJoX00GlHjzaVCKH0s_3f6cF0mLL_U",10:"1DL7fiwJGqbSSKIsmZkJHUjmdmI40tS2Z",11:"1wbXrWeK21CyrSQZGrBrUAf36nGAGi3hg",12:"1nSDKML0qgkT6ey6qwHzb5-GcMJRJV-Vc",13:"1DGMx5TZuhvbd8ZPG7yR4rGMuK9yjVCpO",14:"1e6kcGtYvJPl6J6-iGmt-kuF0lHkbt0gH",15:"1_jTvxQ3Y7QozRWni4GK1VK_bpaxAP7PU",16:"15XZoHwlK4ACvuhHaYBNXL8pNMHdyUI5X",17:"1cDZRIKbCbn71X1ZqKpWoxFEVOZAbMn1B",18:"1nNk1wG3JXMcIjc5cqY2uUVic91R-f7HM",19:"1R-ZOForN5fvfXwSGJ_LZqIw2SEYgIJIV",20:"1vpZPIF2BFNMDxtlJZU2VHj8VYW46hOxw",21:"1DGTQVHKtiemS0PvYPX4DX7DOGU5jb8SA",22:"16fZty5iTsXzgy5au9tSPeqBg71BAAipG",23:"1GAZt3yAU6o0BCNAKeefwTz9PJqooIjT1",24:"1AuSuHmNYxP18-oHSh-fcRS62hEIxYssb",25:"1TdCpWE2fw2LPeH0Rb7lyIilPT0PTUM2R",26:"1RZ7DjUSmuVpFSKYcc37gD0nYGbac0gJt",27:"1nfj0fEe2H_EQwiIceZTHyQJo7DN2bEHB",28:"1mIJDcMmpLptlUAWXY21yf0wk6yH1Qx9u",29:"1XIS8D6g-MKuIOukpTCi44aglfjRA_S4i",30:"17YucPFkCv0yZg1aURRK8tFRzuq3JxEuC",31:"1gIHDWc-UpIwdA7shcF0w5XY0S_N5YcT5",32:"1_titQDkNoJbfZLtM-DqchNx0ue-DALbL",33:"1YJXVYBaJMklEJAwWsKu1ApXglqa7D9ZK",34:"1RhMWGSM03ryEtz7F-TQhRXKQDoKQRKY_",35:"1ZT2EGrzRoISECPaop331mY3QTpdY7xYH",36:"1lfuNG2l1_abr38DTKaZbJ0dKt-YiGQ3g",37:"1Jmk0KMCCGFtqDqnP3FjRApplYr0GmoxS",38:"1O_znIzMDb7H-Na5_qHMwTag6_4HviFX6",39:"1ahw0i1BlxzEn_hxcWkdJHnOoVEz_AZ8e",40:"1X3vkoC5s21g_MV1zNClsK0YLL_YIsIM2",41:"19IiucehFYft7VNWJHE0feZi0ucL6AEDQ",42:"16xbBJ0c81CQw-c2eHVpS3O4WZvMeFfA1",43:"11lepC_C5ZRqe9iBo2HevQvv2HT1f9vIc",44:"1acBPpqhNU5rEo5pg_cmJ4ncM0HphDYsD",45:"15bAdGmkqV6BdLCt7yr-z3cJdP3H9X6N-",46:"1cYH7CHk6xJlqHgveRz9djlTKtnzHB7hU",47:"1CwYHXxtYUQvyWLTFOxnb4d4QWNEIRX-Q",48:"1NJH_P6U-q3rfj4hHfmeV9C2-gg0A88WZ",49:"1156z0zPLyKvtO1mq4Di0vNYPdWQc60v5",50:"1omi3WWOPSXLL2P-39hy-LJ1cvQz1PAXR",51:"12sgwlLQSoBPymnah_7_srBLjdsnQHelu",52:"1R1PAwjLTdmux847N665M5uQEVuuMF3GO",53:"1zuJxqvZ3aiJnqNYvjlfNpXooJB0mdU0B",54:"1jsVYu_wq9N5hZLWHyVb3Sb5_ND3EA4kp",55:"1RwiZCuFoxx84arl9e4do3BgTYleXXyJR",56:"1HCom9VhhISFHkoZdteAzBtYsrEK1XJVU",57:"1lSG8H9rua6R9jzS6VFeGrIBC4UZxqWSU",58:"1ujGFPWutKMQa0y7ZVOThLRm1GDX3MiuH",59:"1ZDsHvzktQAfb3Sx_fyt0bwfvh7SSExYM",60:"1Wn8BIphzC_Y6rH8iMbbxLFb9c_OXwPXb",61:"1g5aa5XSo95xV72liSxZJGS75cCrRYY6J",62:"10TAXaQatRPjiPR0rxuSbv06_3FYHJI-O",63:"11rDrbhuWZqKbzpB3My-aPjxKLSLpswPp",64:"1hv9-AxFsWpqJwvMfK6txNh3ZncLfYXUG",65:"1seVk8-yeBxy0Ps_KCHYwQxLh6EfmEqOk",66:"1m9lqxZYpnIHP-44yED2juh5NdhKBVEbx",67:"1K4-Vj_KONWvIh8F5vjAz5iufEhuSWe5J",68:"15apiEZqPyH3QBKsvavSvdcfUzkEZNVXG",69:"1iqsKWXPigyOH6XL25QLNvHfW3zruwYVh",70:"1Pw02ayRoaHXIDdVrBwOcgr325lvMoYnv",71:"1-t0P-Ab4HMdcj9fO8MZUrd6s9QtTqPiZ",72:"1NNXh5DHIcxtYiREduxS8jvkVt9d6ghEl",73:"1BqbVVE-TgmT1t0bBIoZUCl9c2lhmX6Ja",74:"1wc5m-Gx9YVwVDnkKsIiYOgFH44HWv5Ku"};
+var BOOKS=RAW.map(function(r,i){
+  var lang=LANG[r[3]]||[r[3],r[3],r[3]];
+  var archiveUrl="https://archive.org/download/"+r[6]+"/"+encodeURIComponent(r[7]);
+  var driveId=DRIVE_FILE_IDS[i+1]||"";
+  return {id:i+1,title:r[0],name:r[0],titleBn:"",author:r[1],authorBn:"",
+    category:r[2],categoryBn:CAT_BN[r[2]]||r[2],language:lang[0],languageBn:lang[1],
+    year:r[4],size:r[5]+" MB",
+    tags:(CAT_TAGS[r[2]]||"")+" "+lang[2],
+    description:r[2]+" book in "+lang[0]+", published "+r[4]+".",
+    driveFileId:driveId,readUrl:archiveUrl,
+    downloadUrl:driveId?"https://drive.usercontent.google.com/download?id="+driveId+"&export=download&confirm=t":archiveUrl,
+    cover:"https://archive.org/services/img/"+r[6],
+    telegramFileId:""};
+});
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function haystack(b){return [b.title,b.name,b.titleBn,b.author,b.authorBn,b.category,b.categoryBn,b.language,b.languageBn,b.tags,b.description,b.year].join(" ").toLowerCase();}
+BOOKS.forEach(function(b){b._hay=haystack(b);});
+function searchBooks(q){
+  q=(q||"").trim().toLowerCase(); if(!q) return BOOKS.slice();
+  var terms=q.split(/\s+/);
+  return BOOKS.filter(function(b){return terms.every(function(t){return b._hay.indexOf(t)!==-1;});});
+}
+var input=document.getElementById("bookSearch"),grid=document.getElementById("bookGrid"),
+    suggest=document.getElementById("bookSuggest"),clearBtn=document.getElementById("clearBookSearch"),
+    countEl=document.getElementById("bookCount"),emptyEl=document.getElementById("bookNoResults"),
+    moreBtn=document.getElementById("bookShowMore"),noticeEl=document.getElementById("bookNotice");
+var PAGE=24,shown=PAGE,currentMatches=BOOKS.slice(),activeIdx=-1,suggestBooks=[];
+function bi(en,bn){return '<span class="only-en">'+en+'</span><span class="only-bn bn" lang="bn">'+bn+'</span>';}
+function badge(b){return '<span class="book-badge">'+bi(esc(b.category),esc(b.categoryBn))+'</span> <span class="book-badge">'+bi(esc(b.language),esc(b.languageBn))+'</span>';}
+function cardHTML(b){
+  return '<article class="book-card" id="book-card-'+b.id+'" data-book-id="'+b.id+'">'
+   +'<div class="book-cover" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><img src="'+esc(b.cover)+'" alt="" loading="lazy" onerror="this.remove()"></div>'
+   +'<div class="book-body"><h3>'+esc(b.title)+'</h3>'
+   +'<p class="book-author">'+esc(b.author)+'</p>'
+   +'<div class="book-badges">'+badge(b)+'</div>'
+   +'<p class="book-meta">'+esc(b.year)+' · '+esc(b.size)+' · PDF</p>'
+   +'<div class="book-actions">'
+   +'<button type="button" class="book-read-btn" data-read="'+b.id+'">'+bi("Read Now","এখনই পড়ুন")+'</button>'
+   +'<button type="button" class="book-dl-btn" data-download="'+b.id+'">⬇ '+bi("Download","ডাউনলোড")+'</button>'
+   +'</div></div></article>';
+}
+function renderGrid(){
+  var q=input.value.trim();
+  var list=q?currentMatches:currentMatches.slice(0,shown);
+  grid.innerHTML=list.map(cardHTML).join("");
+  emptyEl.hidden=currentMatches.length!==0;
+  moreBtn.hidden=!!q||shown>=currentMatches.length;
+  countEl.innerHTML=currentMatches.length===BOOKS.length
+    ? bi("Showing "+list.length+" of all "+BOOKS.length+" books.","সব "+BOOKS.length+"টি বইয়ের মধ্যে "+list.length+"টি দেখানো হচ্ছে।")
+    : bi(currentMatches.length+(currentMatches.length===1?" book":" books")+" found.",""+currentMatches.length+"টি বই পাওয়া গেছে।");
+  clearBtn.hidden=!input.value.length;
+}
+function highlightTitle(title,q){
+  var t=esc(title); q=(q||"").trim(); if(!q) return t;
+  var term=q.split(/\s+/)[0],idx=title.toLowerCase().indexOf(term.toLowerCase());
+  if(idx===-1) return t;
+  return esc(title.slice(0,idx))+"<mark>"+esc(title.slice(idx,idx+term.length))+"</mark>"+esc(title.slice(idx+term.length));
+}
+function renderSuggest(){
+  var q=input.value.trim();
+  suggestBooks=(q?searchBooks(q):BOOKS).slice(0,8);
+  activeIdx=-1;
+  if(!suggestBooks.length){suggest.hidden=true;input.setAttribute("aria-expanded","false");return;}
+  var head=q?bi("Matching books","মিল থাকা বই"):bi("Popular books","জনপ্রিয় বই");
+  suggest.innerHTML='<div class="book-suggest-head">'+head+'</div>'+suggestBooks.map(function(b,i){
+    return '<div class="book-suggest-item" role="option" id="book-suggest-'+i+'" data-suggest="'+b.id+'" aria-selected="false">'
+     +'<span class="book-cover-fallback" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>'
+     +'<img src="'+esc(b.cover)+'" alt="" loading="lazy" onerror="this.remove()" style="margin-left:-54px">'
+     +'<span class="book-suggest-main"><span class="book-suggest-title">'+highlightTitle(b.title,q)+'</span>'
+     +'<span class="book-suggest-meta">'+esc(b.author)+'</span><span class="book-badge">'+bi(esc(b.category),esc(b.categoryBn))+'</span></span>'
+     +'<span class="book-suggest-actions">'
+     +'<button type="button" class="book-mini-btn" data-read="'+b.id+'">'+bi("Read","পড়ুন")+'</button>'
+     +'<button type="button" class="book-mini-btn dl" data-download="'+b.id+'" aria-label="Download">⬇</button>'
+     +'</span></div>';
+  }).join("");
+  suggest.hidden=false;input.setAttribute("aria-expanded","true");
+}
+function closeSuggest(){suggest.hidden=true;activeIdx=-1;input.setAttribute("aria-expanded","false");}
+function setActive(i){
+  var items=suggest.querySelectorAll(".book-suggest-item");
+  if(!items.length)return;
+  activeIdx=(i+items.length)%items.length;
+  items.forEach(function(el,j){el.classList.toggle("active",j===activeIdx);el.setAttribute("aria-selected",j===activeIdx?"true":"false");});
+  input.setAttribute("aria-activedescendant","book-suggest-"+activeIdx);
+  items[activeIdx].scrollIntoView({block:"nearest"});
+}
+function gotoBook(b){
+  closeSuggest();
+  if(!input.value.trim()&&shown<b.id){shown=Math.ceil(b.id/PAGE)*PAGE;renderGrid();}
+  var card=document.getElementById("book-card-"+b.id);
+  if(!card){currentMatches=searchBooks(input.value);renderGrid();card=document.getElementById("book-card-"+b.id);}
+  if(card){card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.add("highlight");
+    setTimeout(function(){card.classList.remove("highlight");},2400);}
+}
+function byId(id){return BOOKS.filter(function(b){return b.id===+id;})[0];}
+input.addEventListener("input",function(){currentMatches=searchBooks(input.value);renderGrid();renderSuggest();});
+input.addEventListener("focus",renderSuggest);
+input.addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"){e.preventDefault();if(suggest.hidden)renderSuggest();setActive(activeIdx+1);}
+  else if(e.key==="ArrowUp"){e.preventDefault();setActive(activeIdx-1);}
+  else if(e.key==="Enter"&&activeIdx>=0&&suggestBooks[activeIdx]){e.preventDefault();gotoBook(suggestBooks[activeIdx]);}
+  else if(e.key==="Escape"){closeSuggest();}
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".book-search-wrap"))closeSuggest();
+  var r=e.target.closest("[data-read]"),d=e.target.closest("[data-download]"),s=e.target.closest("[data-suggest]");
+  if(r){closeSuggest();openReader(byId(r.getAttribute("data-read")));return;}
+  if(d){downloadBookDirectly(byId(d.getAttribute("data-download")));return;}
+  if(s){gotoBook(byId(s.getAttribute("data-suggest")));}
+});
+clearBtn.addEventListener("click",function(){input.value="";currentMatches=BOOKS.slice();shown=PAGE;renderGrid();closeSuggest();input.focus();});
+document.getElementById("bookShowAll").addEventListener("click",function(){input.value="";currentMatches=BOOKS.slice();shown=PAGE;renderGrid();closeSuggest();input.focus();});
+moreBtn.addEventListener("click",function(){shown+=PAGE;renderGrid();});
+
+/* In-app reader */
+var reader=document.getElementById("bookReader"),frame=document.getElementById("bookReaderFrame"),
+    readerTitle=document.getElementById("bookReaderTitle"),readerBook=null,lastFocus=null;
+function openReader(b){if(!b)return;readerBook=b;lastFocus=document.activeElement;
+  readerTitle.textContent=b.title+" — "+b.author;
+  frame.src=b.readUrl||directPdfUrl(b)||b.downloadUrl;reader.hidden=false;
+  document.getElementById("bookReaderClose").focus();}
+function closeReader(){reader.hidden=true;frame.src="about:blank";if(lastFocus)lastFocus.focus();}
+document.getElementById("bookReaderClose").addEventListener("click",closeReader);
+document.getElementById("bookReaderDownload").addEventListener("click",function(){downloadBookDirectly(readerBook);});
+reader.addEventListener("click",function(e){if(e.target===reader)closeReader();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!reader.hidden)closeReader();});
+
+/* Direct in-site download: fetch -> Blob -> object URL -> a[download].
+   No target=_blank, no window.open, never a Telegram/Drive-view redirect. */
+var toast=document.getElementById("bookToast"),toastText=document.getElementById("bookToastText"),
+    bar=document.getElementById("bookProgressBar"),toastTimer=null;
+function showToast(html,pct,sticky){
+  toast.hidden=false;toastText.innerHTML=html;
+  bar.style.width=(pct==null?0:pct)+"%";
+  clearTimeout(toastTimer);
+  if(!sticky)toastTimer=setTimeout(function(){toast.hidden=true;},4200);
+}
+function showNotice(html){noticeEl.innerHTML=html;noticeEl.hidden=false;
+  noticeEl.scrollIntoView({behavior:"smooth",block:"center"});}
+function extractDriveId(url){
+  if(!url)return null;
+  var m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||url.match(/[?&]id=([\w-]+)/);
+  return ((url.indexOf("drive.google.com")!==-1||url.indexOf("drive.usercontent.google.com")!==-1)&&m)?m[1]:null;
+}
+function directPdfUrl(b){
+  if(b.driveFileId)return "https://drive.usercontent.google.com/download?id="+b.driveFileId+"&export=download&confirm=t";
+  var url=b.downloadUrl||b.url||"",id=extractDriveId(url);
+  if(id)return "https://drive.usercontent.google.com/download?id="+id+"&export=download&confirm=t";
+  if(/(^|\/\/)(www\.)?t\.me\//.test(url))return null;
+  return url||null;
+}
+function fileName(b){return (b.title||"book").replace(/[^\w\u0980-\u09FF -]+/g,"").trim().replace(/\s+/g,"_")+".pdf";}
+async function resolveDownloadUrl(b){
+  var token=(window.BOOK_LIBRARY_CONFIG||{}).telegramBotToken||"";
+  if(b.telegramFileId&&token){
+    var r=await fetch("https://api.telegram.org/bot"+token+"/getFile?file_id="+encodeURIComponent(b.telegramFileId));
+    var j=await r.json();
+    if(j&&j.ok&&j.result&&j.result.file_path)
+      return "https://api.telegram.org/file/bot"+token+"/"+j.result.file_path;
+    throw new Error("telegram-file");
+  }
+  var url=directPdfUrl(b);
+  if(!url)throw new Error("telegram-link-only");
+  return url;
+}
+async function downloadBookDirectly(b){
+  if(!b)return;
+  var name=fileName(b);
+  showToast(bi("Downloading “"+esc(b.title)+"”… 0%","“"+esc(b.title)+"” ডাউনলোড হচ্ছে… 0%"),0,true);
+  try{
+    var url=await resolveDownloadUrl(b);
+    var resp;
+    try{resp=await fetch(url);}
+    catch(e){
+      var id=b.driveFileId||extractDriveId(b.downloadUrl||"");
+      if(id)resp=await fetch("https://drive.google.com/uc?export=download&id="+id);
+      else throw e;
+    }
+    if(!resp.ok)throw new Error("http-"+resp.status);
+    var total=+resp.headers.get("Content-Length")||0,received=0,chunks=[];
+    if(resp.body&&resp.body.getReader){
+      var reader2=resp.body.getReader();
+      while(true){var part=await reader2.read();if(part.done)break;
+        chunks.push(part.value);received+=part.value.length;
+        var pct=total?Math.min(100,Math.round(received/total*100)):null;
+        showToast(bi("Downloading “"+esc(b.title)+"”… "+(pct==null?"":pct+"%"),
+                     "“"+esc(b.title)+"” ডাউনলোড হচ্ছে… "+(pct==null?"":pct+"%")),pct,true);}
+    }else{chunks=[new Uint8Array(await resp.arrayBuffer())];}
+    var blob=new Blob(chunks,{type:"application/pdf"});
+    var obj=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=obj;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(obj);},4000);
+    showToast(bi("Saved to Downloads ✓ — "+esc(name),"ডাউনলোডে সেভ হয়েছে ✓ — "+esc(name)),100,false);
+  }catch(err){
+    if(err&&err.message==="telegram-link-only"){
+      toast.hidden=true;
+      showNotice(bi("This book is hosted on Telegram and cannot be downloaded inside the website yet — it needs a Telegram file ID configured by the site owner. You have not been redirected anywhere.",
+                    "এই বইটি Telegram-এ আছে এবং এখনো ওয়েবসাইটের ভেতরে ডাউনলোড করা যাচ্ছে না — সাইটের মালিককে Telegram file ID সেট করতে হবে। আপনাকে কোথাও পাঠানো হয়নি।"));
+      return;
+    }
+    /* Browser blocked the in-page fetch (e.g. the source sends no CORS
+       header): fall back to a same-tab anchor to the direct PDF file
+       itself — never a viewer/redirect page. */
+    var direct=directPdfUrl(b);
+    if(direct){
+      showToast(bi("Your browser blocked in-page download for this source, so the PDF file itself will open in this tab — use your browser's save/download option. (“"+esc(b.title)+"”)",
+                   "আপনার ব্রাউজার এই উৎস থেকে পেজের ভেতরে ডাউনলোড আটকে দিয়েছে, তাই PDF ফাইলটি এই ট্যাবেই খুলবে — ব্রাউজারের সেভ/ডাউনলোড অপশন ব্যবহার করুন। (“"+esc(b.title)+"”)"),0,false);
+      setTimeout(function(){
+        var a=document.createElement("a");a.href=direct;a.download=name;
+        document.body.appendChild(a);a.click();a.remove();
+      },900);
+    }else{
+      showToast(bi("Download failed. Please try Read Now instead.","ডাউনলোড ব্যর্থ হয়েছে। “এখনই পড়ুন” দিয়ে চেষ্টা করুন।"),0,false);
+    }
+  }
+}
+window.downloadBookDirectly=downloadBookDirectly;
+renderGrid();
+})();
+</script>
 </body>
 </html>

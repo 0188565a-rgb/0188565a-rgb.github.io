@@ -7,10 +7,10 @@
 <meta name="description" content="Omar Faruk — student, Android app developer and designer from Bangladesh. Explore his apps and visit Smart Mail, his free temporary email (temp mail) website.">
 <link rel="icon" href="data:,">
 <title>Omar Faruk</title>
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js");try{var l=window.localStorage.getItem("preferred_language");if(l==="bn"||l==="en")document.documentElement.lang=l;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+Bengali:wght@500;600;700&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+Bengali:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -24,7 +24,7 @@
   --radius:20px;
   --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e8c268' stroke-opacity='0.12'%3E%3Crect x='27' y='27' width='42' height='42'/%3E%3Crect x='27' y='27' width='42' height='42' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
   --pattern-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%232fae8d' stroke-opacity='0.055'%3E%3Crect x='27' y='27' width='42' height='42'/%3E%3Crect x='27' y='27' width='42' height='42' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
-  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:"Archivo","Inter","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box}
@@ -411,9 +411,21 @@ section{padding:88px 0 10px;scroll-margin-top:80px}
 }
 .download-link:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .download-slot svg,.download-link svg{width:19px;height:19px;flex:0 0 auto}
-.download-note{margin:2px 0 0;color:var(--faint);font-size:.78rem;line-height:1.55;text-align:center}
-.apps-note{margin:0 0 22px;padding:14px 18px;border:1px solid rgba(232,194,104,.4);border-radius:16px;background:rgba(232,194,104,.07);color:var(--muted);font-size:.92rem;line-height:1.65}
-.apps-note strong{color:var(--gold-bright)}
+.apps-safe-note{
+  display:flex;gap:12px;margin:18px 0 0;padding:14px 16px;
+  border:1px solid rgba(47,174,141,.38);border-radius:14px;
+  background:rgba(47,174,141,.08);color:#d7e8de;
+  font-size:.92rem;line-height:1.6;
+}
+.apps-safe-note svg{width:22px;height:22px;flex:0 0 auto;margin-top:2px;color:#6fe0bb}
+.apps-safe-note span{display:block}
+.apps-safe-note span+span{margin-top:6px;color:var(--muted);font-size:.88rem}
+.apps-safe-note strong,.card-safe-note strong{color:var(--gold-bright);font-weight:700}
+.card-safe-note{
+  margin:-4px 0 0;color:var(--muted);font-size:.78rem;line-height:1.55;text-align:center;
+}
+.card-safe-note span{display:block}
+.card-safe-note span+span{margin-top:3px}
 .no-results{
   margin:0;padding:30px;border:1px solid var(--line);border-radius:var(--radius);
   background:var(--surface);color:var(--muted);text-align:center;
@@ -834,6 +846,74 @@ footer nav a:hover{color:var(--gold-bright)}
   .smartmail-open{width:100%}
   footer .wrap{align-items:flex-start;flex-direction:column}
 }
+
+/* ---------- Language toggle (BN / EN) ---------- */
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;margin-left:6px;
+  padding:3px;border-radius:999px;border:1.5px solid rgba(232,194,104,.55);
+  background:rgba(234,255,246,.05);
+}
+.lang-toggle button{
+  min-height:36px;min-width:52px;padding:6px 14px;border:none;border-radius:999px;
+  background:transparent;color:#c6ddd1;font-weight:800;font-size:.88rem;line-height:1.3;
+  transition:all .2s ease;
+}
+.lang-toggle button:hover{color:#fff;background:rgba(234,255,246,.12)}
+.lang-toggle button.active{
+  background:linear-gradient(135deg,var(--gold-bright),#c2912f);color:#2c1f04;
+  box-shadow:0 6px 16px rgba(217,168,63,.35);
+}
+.lang-toggle button.active:hover{filter:brightness(1.07)}
+/* Paired bilingual notes: show only the selected language */
+html[lang="en"] .only-bn{display:none !important}
+html[lang="bn"] .only-en{display:none !important}
+/* Bengali typography polish */
+html[lang="bn"] body{font-family:"Hind Siliguri","Inter","Archivo",system-ui,sans-serif;line-height:1.78}
+html[lang="bn"] .sec-head h2,html[lang="bn"] .contact-panel h2{line-height:1.32}
+html[lang="bn"] .tagline{line-height:1.55;max-width:30ch}
+html[lang="bn"] .site-nav a.nav-item,html[lang="bn"] .btn,html[lang="bn"] .download-link{line-height:1.45}
+html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,sans-serif}
+
+/* ---------- Live search: icon + clear button ---------- */
+.search-field{position:relative}
+.search-field .search-icon{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;color:var(--gold-text);pointer-events:none;
+}
+.search-box .search-field input{padding-left:46px;padding-right:52px}
+.clear-search{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;min-height:40px;display:grid;place-items:center;
+  border:none;border-radius:50%;background:rgba(234,255,246,.08);color:var(--ink);
+  font-size:1rem;font-weight:700;line-height:1;transition:all .2s ease;
+}
+.clear-search:hover{background:rgba(232,194,104,.25);color:var(--gold-bright)}
+.clear-search[hidden]{display:none}
+.search-field input[type="search"]::-webkit-search-cancel-button,
+.search-field input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.filters button{transition:all .2s ease}
+.no-results strong{display:block;font-size:1.15rem;color:var(--ink);margin-bottom:6px}
+.no-results p{margin:0 0 18px}
+.reset-filters{
+  min-height:48px;padding:11px 26px;border:none;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold-bright),#c2912f);color:#2c1f04;
+  font-weight:800;font-size:.95rem;transition:all .2s ease;
+}
+.reset-filters:hover{filter:brightness(1.07);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){
+  .lang-toggle button,.clear-search,.reset-filters{transition:none}
+  .reset-filters:hover{transform:none}
+}
+@media (max-width:1120px){
+  .brand-text span{display:none}
+  .site-nav a.nav-item{padding:8px 8px;font-size:.85rem}
+  .lang-toggle button{min-width:46px;padding:6px 11px}
+}
+@media (max-width:980px){
+  .site-nav .wrap{flex-wrap:wrap;justify-content:center;row-gap:4px}
+  .brand{margin-right:0;width:100%;justify-content:center}
+  .site-nav .nav-links{flex-wrap:wrap;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -855,6 +935,10 @@ footer nav a:hover{color:var(--gold-bright)}
     <a class="nav-item" href="#future">Future Plans</a>
     <a class="nav-item" href="#channels">Accounts</a>
     <a class="nav-item" href="#contact">Contact</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+      <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাং</button>
+    </div>
     </div>
   </div>
 </nav>
@@ -950,23 +1034,35 @@ footer nav a:hover{color:var(--gold-bright)}
       <span class="sec-index" aria-hidden="true">০২</span>
       <div>
         <h2>My apps</h2>
-        <p>All of my Android apps in one place. Each card has a download area, and new apps will be added here as they are released.</p>
+        <p>All of my Android apps in one place. Tap Download on any card to get the latest version directly in Chrome.</p>
+        <div class="apps-safe-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.1-7 10.2-4-2.1-7-5.6-7-10.2V5.6z"/><path d="M9 11.8l2.2 2.2L15.4 9.8"/></svg>
+          <div>
+            <span class="bn only-bn" lang="bn">এগুলো আমার নিজের তৈরি অ্যাপ। ডাউনলোডের সময় Google Drive ভাইরাস স্ক্যানের সতর্কবার্তা দেখাতে পারে — এটি APK ফাইলের জন্য Google-এর সাধারণ সতর্কবার্তা, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span>
+            <span class="only-en">These are my own apps, created by me. Google Drive may show a virus-scan warning when downloading — this is Google's standard warning for APK files, <strong>there is no problem</strong>. Feel free to tap “Download anyway”.</span>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="apps-note"><strong>ডাউনলোড নোট:</strong> <span class="bn" lang="bn">এগুলো আমার নিজের তৈরি অ্যাপ। ডাউনলোডের সময় Google Drive ভাইরাস স্ক্যানের সতর্কবার্তা দেখাতে পারে — এটি APK ফাইলের জন্য Google-এর সাধারণ সতর্কবার্তা, কোনো সমস্যা নেই। নিশ্চিন্তে “Download anyway” চাপুন।</span><br><strong>Download note:</strong> These are my own created apps. Google Drive may show a virus-scan warning when downloading — this is Google's standard warning for APK files, there is no problem. Feel free to tap “Download anyway”.</p>
 
     <div class="catalog-tools">
       <div class="search-box">
         <label for="appSearch">Search apps</label>
-        <input id="appSearch" type="search" placeholder="Search by name or purpose" autocomplete="off">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input id="appSearch" type="search" placeholder="Search apps by name or feature..." autocomplete="off">
+          <button class="clear-search" type="button" id="clearSearch" aria-label="Clear search" hidden>✕</button>
+        </div>
       </div>
       <div class="filters" role="group" aria-label="Filter apps by category">
         <button type="button" data-filter="all" aria-pressed="true">All apps <span>(16)</span></button>
         <button type="button" data-filter="communication" aria-pressed="false">Communication <span>(2)</span></button>
         <button type="button" data-filter="family" aria-pressed="false">Family &amp; safety <span>(2)</span></button>
-        <button type="button" data-filter="utilities" aria-pressed="false">Utilities <span>(8)</span></button>
+        <button type="button" data-filter="utilities" aria-pressed="false">Utilities <span>(7)</span></button>
         <button type="button" data-filter="media" aria-pressed="false">Media <span>(2)</span></button>
         <button type="button" data-filter="games" aria-pressed="false">Games <span>(1)</span></button>
+        <button type="button" data-filter="islamic" aria-pressed="false">Islamic lifestyle <span>(1)</span></button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI <span>(1)</span></button>
       </div>
     </div>
     <p class="catalog-count" id="appCount" aria-live="polite">Showing all 16 apps.</p>
@@ -984,24 +1080,23 @@ footer nav a:hover{color:var(--gold-bright)}
         <p class="app-desc">A free temporary email (temp mail) address in one tap — copy it, receive mail in the inbox, and delete it when you are done. No sign-in needed.</p>
         <div class="download-area">
           <a class="download-link" href="#smart-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span class="bn" lang="bn">ওয়েবে এখনই ব্যবহার করুন</span></a>
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=135cjlylFEdC98fjVUM2jKU-8Ii8uYW_f&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.8 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=135cjlylFEdC98fjVUM2jKU-8Ii8uYW_f&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download Android APK v1.8</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
-
-      <article class="app-card" data-cat="utilities" style="--a:#064e3b;--b:#d97706">
+      <article class="app-card" data-cat="islamic" style="--a:#1a7a4a;--b:#0b3d2e">
         <div class="app-top">
-          <div class="app-icon" aria-hidden="true" style="overflow:hidden;padding:0"><img src="data:image/jpeg;base64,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" alt="" width="62" height="66" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.8A8.6 8.6 0 1 1 9.2 3.5a7 7 0 1 0 11.3 11.3z"/><path d="M17.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#f0cd7e" stroke="none"/></svg></div>
           <span class="app-cat">Islamic lifestyle</span>
         </div>
         <h3>Practicing Muslim</h3>
         <p class="app-subtitle bn" lang="bn">প্র্যাকটিসিং মুসলিম — নামাজ, কুরআন ও কিতাব</p>
         <p class="app-desc">Prayer times with Hijri, Gregorian and Bengali dates, Quran and 15-line Hifzul Quran, Qibla, Tasbih, duas, 99 Names, Zakat and an Islamic Kitab library.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1P9yWCw7-7CkkKupLU3kNFXm3rH5OWUsL&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.0 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1P9yWCw7-7CkkKupLU3kNFXm3rH5OWUsL&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.0 APK</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="communication" style="--a:#0e9f8a;--b:#075e63">
@@ -1012,9 +1107,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Omar Connect</h3>
         <p class="app-desc">A messaging app for chats, groups, saved messages, voice calls and video calls, with its own fast and friendly identity.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1px5cI5djt-Sky9wORon2lv0P5oPzzfIz&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.43 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1px5cI5djt-Sky9wORon2lv0P5oPzzfIz&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.43</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="family" style="--a:#3157c9;--b:#142a6b">
@@ -1025,9 +1120,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>THIRD EYE Parent</h3>
         <p class="app-desc">A parent app for transparent family safety, with screen-time rules, app controls, location, alerts and reports.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=14s3VUBpU_GG7bNubWXPZt3XqqCW3M_7i&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.3.0 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=14s3VUBpU_GG7bNubWXPZt3XqqCW3M_7i&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.3.0</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="media" style="--a:#f59e0b;--b:#9a3412">
@@ -1038,9 +1133,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>CAMERA</h3>
         <p class="app-desc">A camera app with photo and video controls, creative styles, a gallery and pairing support for THIRD EYE.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1wDuRkz53JW2kFZZeHjcSlrl7KCJrLNJO&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.2.0 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1wDuRkz53JW2kFZZeHjcSlrl7KCJrLNJO&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.2.0</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="utilities" style="--a:#087bff;--b:#07152e">
@@ -1051,9 +1146,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Omar Shield</h3>
         <p class="app-desc">A privacy-focused browser with tabs, bookmarks, history, ad and tracker blocking, incognito mode and an auto-close timer.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1ahbh86EXy47FP6RzebGByxg3eNNRfHWj&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v3.0 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1ahbh86EXy47FP6RzebGByxg3eNNRfHWj&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v3.0</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="family" style="--a:#0a7a5c;--b:#7c2d4e">
@@ -1065,10 +1160,10 @@ footer nav a:hover{color:var(--gold-bright)}
         <p class="app-subtitle">Parent + Child</p>
         <p class="app-desc">Two companion apps for pairing a parent and child device and managing transparent family-safety policies.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1VOJQO1-Sf-DXAhglO4p8OxTOefhZjyRP&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Parent APK v1.1 — Download</a>
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1U3WZwx2nrZnO7qp1H1XyOlHMx4u4W7Fn&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Child APK v1.1 — Download</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1VOJQO1-Sf-DXAhglO4p8OxTOefhZjyRP&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download Parent APK v1.1</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1U3WZwx2nrZnO7qp1H1XyOlHMx4u4W7Fn&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download Child APK v1.1</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="utilities" style="--a:#0891b2;--b:#164e63">
@@ -1079,9 +1174,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Router Monitor</h3>
         <p class="app-desc">Check devices connected to a supported Tenda home router and follow per-device and monthly internet usage.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1hyWFBGZKH98dT-pgCBUURIGmm4ojdWXT&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.9 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1hyWFBGZKH98dT-pgCBUURIGmm4ojdWXT&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.9</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="media" style="--a:#e11d2e;--b:#7f1d1d">
@@ -1092,9 +1187,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>YouTube Go</h3>
         <p class="app-desc">A lightweight YouTube experience with Home, Shorts, Subscriptions, Library, search and desktop-mode controls.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1-cgM2Lm279VZsZEG3HvFSPN3T8QxYE6Y&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.13 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1-cgM2Lm279VZsZEG3HvFSPN3T8QxYE6Y&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.13</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="utilities" style="--a:#7c3aed;--b:#1e3a8a">
@@ -1105,9 +1200,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Omar VPN</h3>
         <p class="app-desc">A connection and DNS-protection app with server setup options for a more private browsing experience.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1U095MNkF4oCfWhD84nOqtUehzBhGNmSF&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.6 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1U095MNkF4oCfWhD84nOqtUehzBhGNmSF&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.6</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="utilities" style="--a:#f97316;--b:#be185d">
@@ -1118,9 +1213,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>DUEL Multiple Apps</h3>
         <p class="app-desc">Organize multiple app instances in one grid, using Android work-profile support where it is available.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=140APHnW4-A46bT0WckLnp2Fbmi2lvzVq&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.1 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=140APHnW4-A46bT0WckLnp2Fbmi2lvzVq&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.1</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="utilities" style="--a:#d97706;--b:#991b1b">
@@ -1131,9 +1226,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Auto Clicker</h3>
         <p class="app-desc">Create multiple movable tap targets with custom delays, sizes and hold-press controls for repetitive tasks.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1M1jbzgvaaY9gM8Fcv6NCcQFuCF3mFpmm&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.9 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1M1jbzgvaaY9gM8Fcv6NCcQFuCF3mFpmm&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.9</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="utilities" style="--a:#06b6d4;--b:#6d28d9">
@@ -1144,9 +1239,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Omar Robot</h3>
         <p class="app-desc">A floating assistant bubble for approved app-opening, tap, hold and wait steps written in simple commands.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1vTqTA64y1ozyA3xlGbLoFFP-78IE_NLp&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v3.6 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1vTqTA64y1ozyA3xlGbLoFFP-78IE_NLp&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v3.6</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="games" style="--a:#16a34a;--b:#c2410c">
@@ -1157,9 +1252,9 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Omar Moto World</h3>
         <p class="app-desc">A motorcycle riding game inspired by the roads and places of Bangladesh, with free-ride routes and checkpoints.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1cKZnp7rjzz1FFrLVhHAKgfH8fFWrmfb6&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.0 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1cKZnp7rjzz1FFrLVhHAKgfH8fFWrmfb6&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.0</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
       <article class="app-card" data-cat="communication" style="--a:#059669;--b:#0f766e">
@@ -1170,25 +1265,28 @@ footer nav a:hover{color:var(--gold-bright)}
         <h3>Omar Call</h3>
         <p class="app-desc">A simple calling app with a Bengali dial pad, contacts search, recent calls and favorites.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=15p66hA_omvFtyYM-twehgqjDnsCdOHjw&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.0 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=15p66hA_omvFtyYM-twehgqjDnsCdOHjw&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v1.0</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
 
-      <article class="app-card" data-cat="ai" style="--a:#7c3aed;--b:#06b6d4">
+      <article class="app-card" data-cat="ai" style="--a:#4f46e5;--b:#a21caf">
         <div class="app-top">
-          <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div>
+          <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M12 7l.9 2.6L15.5 10.5l-2.6.9L12 14l-.9-2.6-2.6-.9 2.6-.9z" fill="#f0cd7e" stroke="none"/></svg></div>
           <span class="app-cat">AI</span>
         </div>
         <h3>Omar AI Chat</h3>
         <p class="app-desc">বাংলায় AI চ্যাট — লিখে বা ভয়েসে প্রশ্ন করুন, উত্তর শুনুন, ছবি পাঠিয়ে এডিটের কথা বলুন। Bengali AI chat with voice input and output, image upload, chat history and a model picker. You add your own API key once, kept private on your phone.</p>
         <div class="download-area">
-          <a class="download-slot" data-download-slot href="https://drive.usercontent.google.com/download?id=1kLYOh5INqf-TWg8HLp6n2FtYejw_hP4F&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.0 APK</a>
+          <a class="download-link" href="https://drive.usercontent.google.com/download?id=1kLYOh5INqf-TWg8HLp6n2FtYejw_hP4F&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download v2.0 APK</a>
         </div>
-        <p class="download-note"><span class="bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-এর জন্য সাধারণ, “Download anyway” চাপুন।</span><br>My own created app — Google's virus-scan warning is standard for APKs; tap “Download anyway”.</p>
+        <p class="card-safe-note"><span class="bn only-bn" lang="bn">আমার নিজের তৈরি অ্যাপ — Google Drive-এর ভাইরাস স্ক্যান সতর্কবার্তা APK-র জন্য সাধারণ, <strong>কোনো সমস্যা নেই</strong>। নিশ্চিন্তে “Download anyway” চাপুন।</span><span class="only-en">My own app — Google Drive's virus-scan warning is standard for APK files, <strong>no problem</strong>. Tap “Download anyway”.</span></p>
       </article>
     </div>
-    <p class="no-results" id="noResults" hidden>No app matches your search. Try another name or category.</p>
+    <div class="no-results" id="noResults" hidden>
+      <p><strong>No matching apps found</strong><span>Try another name or category.</span></p>
+      <button class="reset-filters" type="button" id="resetFilters">Reset Filters</button>
+    </div>
 
     <div class="more-ideas">
       <h3>More ideas in progress</h3>
@@ -1536,6 +1634,364 @@ footer nav a:hover{color:var(--gold-bright)}
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* ============================================================
+     Bilingual language switcher (BN / EN)
+     TRANSLATIONS is the single dictionary for all website-level UI text.
+     Keys are the source strings as they appear in the markup; a string
+     with no entry in the active language (brand names, handles, numbers)
+     is shown unchanged. Switching only swaps text in place — no reload,
+     so open sections, search/filter state and downloads are untouched.
+     ============================================================ */
+  var TRANSLATIONS = {
+    en: {
+      "ছাত্র": "Student",
+      "এআই ভিডিও নির্মাতা": "AI Video Creator",
+      "অস্থায়ী ইমেইল — দ্রুত, নিরাপদ, ফ্রি": "Temporary email — fast, secure, free",
+      "প্র্যাকটিসিং মুসলিম — নামাজ, কুরআন ও কিতাব": "Practicing Muslim — Prayer, Quran & Kitab",
+      "বাংলায় AI চ্যাট — লিখে বা ভয়েসে প্রশ্ন করুন, উত্তর শুনুন, ছবি পাঠিয়ে এডিটের কথা বলুন। Bengali AI chat with voice input and output, image upload, chat history and a model picker. You add your own API key once, kept private on your phone.": "Bengali AI chat — ask by typing or by voice, listen to the answers, and send an image to talk about editing it. Voice input and output, image upload, chat history and a model picker. You add your own API key once, kept private on your phone.",
+      "ওয়েবে এখনই ব্যবহার করুন": "Use it on the web now",
+      "এক ক্লিকেই অস্থায়ী ইমেইল ঠিকানা তৈরি করুন, কপি করে যেখানে খুশি ব্যবহার করুন — মেইল এলে ইনবক্সে দেখা যাবে। কোনো সাইন-ইন লাগবে না।": "Create a temporary email address in one click, copy it and use it anywhere — incoming mail appears in the inbox. No sign-in needed.",
+      "Smart Mail এখন আলাদা ওয়েবসাইটে চলছে। নিচের বাটনে চাপ দিলেই Smart Mail ওয়েবসাইট খুলবে — সেখান থেকে অস্থায়ী ঠিকানা তৈরি করে ইনবক্সে মেইল দেখতে পারবেন।": "Smart Mail now runs on its own website. Tap the button below to open it — there you can create a temporary address and read mail in the inbox.",
+      "এক ক্লিকে নতুন ঠিকানা": "New address in one click",
+      "ইনবক্সে মেইল দেখুন": "Read mail in the inbox",
+      "কোনো সাইন-ইন লাগবে না": "No sign-in needed",
+      "Smart Mail ওয়েবসাইট খুলুন": "Open the Smart Mail website",
+      "গুরুত্বপূর্ণ অ্যাকাউন্টের জন্য অস্থায়ী ঠিকানা ব্যবহার করবেন না — এটি যেকোনো সময় মুছে যেতে পারে।": "Do not use a temporary address for important accounts — it can be deleted at any time.",
+      "ভবিষ্যৎ পরিকল্পনা": "Future Plans",
+      "— পড়াশোনা চালিয়ে যাওয়া": "— continuing my studies",
+      "— দ্বীন ও প্রযুক্তি একসাথে": "— faith and technology together",
+      "— অ্যাপগুলোকে বড় করা": "— growing the apps",
+      "— উপকারী কনটেন্ট তৈরি": "— creating beneficial content",
+      "— আমার সব অ্যাকাউন্ট": "— all my accounts",
+      "সাতক্ষীরার ভাষা": "Satkhira dialect",
+      "সব অ্যাকাউন্টের লিংক এক জায়গায়": "All account links in one place"
+    },
+    bn: {
+      /* Header & navigation */
+      "Skip to content": "মূল কনটেন্টে যান",
+      "Website sections": "ওয়েবসাইটের অংশসমূহ",
+      "Omar Faruk — back to top": "ওমর ফারুক — উপরে ফিরুন",
+      "Student · Developer · Designer": "ছাত্র · ডেভেলপার · ডিজাইনার",
+      "About": "সম্পর্কে",
+      "My Apps": "আমার অ্যাপসমূহ",
+      "Skills": "দক্ষতা",
+      "Journey": "যাত্রা",
+      "Future Plans": "ভবিষ্যৎ পরিকল্পনা",
+      "Accounts": "অ্যাকাউন্টসমূহ",
+      "Contact": "যোগাযোগ",
+      "Language": "ভাষা",
+      /* Hero */
+      "— welcome": "— স্বাগতম",
+      "Building useful technology with": "গড়ে তুলছি উপকারী প্রযুক্তি",
+      "Islamic values.": "ইসলামি মূল্যবোধের সঙ্গে।",
+      "I am a student from Satkhira, Bangladesh, who also builds Android apps, designs logos, and creates AI images and videos. This website is the home of my apps.": "আমি বাংলাদেশের সাতক্ষীরার একজন ছাত্র, পাশাপাশি অ্যান্ড্রয়েড অ্যাপ তৈরি করি, লোগো ডিজাইন করি এবং এআই ছবি ও ভিডিও বানাই। এই ওয়েবসাইটটি আমার অ্যাপগুলোর ঘর।",
+      "Student": "ছাত্র",
+      "Android Developer": "অ্যান্ড্রয়েড ডেভেলপার",
+      "Designer": "ডিজাইনার",
+      "Content Creator": "কনটেন্ট নির্মাতা",
+      "Browse my apps": "আমার অ্যাপগুলো দেখুন",
+      "Contact me": "আমার সঙ্গে যোগাযোগ করুন",
+      "Illustration of a smartphone with a rocket and chat bubbles inside a golden Islamic arch, beside an open book and a crescent moon": "সোনালি ইসলামি খিলানের ভেতরে রকেট ও চ্যাট বাবলসহ স্মার্টফোনের ছবি, পাশে খোলা বই ও অর্ধচন্দ্র",
+      "Faith · Knowledge · Technology": "ঈমান · জ্ঞান · প্রযুক্তি",
+      "Quick facts": "সংক্ষিপ্ত তথ্য",
+      "Always learning": "সবসময় শিখছি",
+      "Islamic Learning": "ইসলামি শিক্ষা",
+      "Arabic, Hadith & Fiqh": "আরবি, হাদিস ও ফিকহ",
+      "Android Apps": "অ্যান্ড্রয়েড অ্যাপ",
+      "Published in one place": "সব এক জায়গায় প্রকাশিত",
+      "Satkhira, Bangladesh": "সাতক্ষীরা, বাংলাদেশ",
+      "Shyamnagar, Khulna": "শ্যামনগর, খুলনা",
+      "Logo & Graphic Designer": "লোগো ও গ্রাফিক ডিজাইনার",
+      "Islamic Content Creator": "ইসলামি কনটেন্ট নির্মাতা",
+      /* About */
+      "A student of knowledge, a builder of technology": "জ্ঞানের ছাত্র, প্রযুক্তির নির্মাতা",
+      "My name is": "আমার নাম",
+      ". I come from Kashimari, Shyamnagar, in Satkhira, Bangladesh. I am a": "। আমি বাংলাদেশের সাতক্ষীরার শ্যামনগরের কাশিমারি থেকে এসেছি। আমি একজন",
+      "student": "ছাত্র",
+      ", and Islamic knowledge is at the heart of my learning.": ", এবং ইসলামি জ্ঞানই আমার শিক্ষার প্রাণকেন্দ্র।",
+      "Alongside my studies, I love technology. Working mainly from my Android phone, I build apps, design logos and graphics, and create AI images and videos. I enjoy turning new ideas into real, working projects — not just talking about them.": "পড়াশোনার পাশাপাশি আমি প্রযুক্তি ভালোবাসি। মূলত আমার অ্যান্ড্রয়েড ফোন থেকেই কাজ করে আমি অ্যাপ তৈরি করি, লোগো ও গ্রাফিক্স ডিজাইন করি এবং এআই ছবি ও ভিডিও বানাই। নতুন আইডিয়াকে শুধু কথায় না রেখে সত্যিকারের কার্যকর প্রজেক্টে রূপ দিতে আমার ভালো লাগে।",
+      "My dream is to bring these two worlds together: to keep growing in Islamic knowledge while building modern software and digital platforms that genuinely benefit people in their daily lives.": "আমার স্বপ্ন এই দুই জগৎকে একসঙ্গে আনা: ইসলামি জ্ঞানে এগিয়ে যাওয়ার পাশাপাশি এমন আধুনিক সফটওয়্যার ও ডিজিটাল প্ল্যাটফর্ম তৈরি করা, যা মানুষের দৈনন্দিন জীবনে সত্যিই উপকারে আসে।",
+      "Based in": "অবস্থান",
+      "Kashimari, Satkhira": "কাশিমারি, সাতক্ষীরা",
+      "Languages": "ভাষা",
+      "Bengali · English · some Urdu": "বাংলা · ইংরেজি · কিছুটা উর্দু",
+      "Focus": "মনোযোগ",
+      "Islamic learning & useful apps": "ইসলামি শিক্ষা ও উপকারী অ্যাপ",
+      "What I am learning": "আমি যা শিখছি",
+      "My studies and interests in Islamic knowledge:": "আমার পড়াশোনা ও ইসলামি জ্ঞানে আগ্রহ:",
+      "Arabic": "আরবি",
+      "Nahw": "নাহু",
+      "Sarf": "সরফ",
+      "Fiqh": "ফিকহ",
+      "Hadith": "হাদিস",
+      "Tafsir": "তাফসির",
+      "Islamic History": "ইসলামি ইতিহাস",
+      "Arabic Literature": "আরবি সাহিত্য",
+      "Current goals:": "বর্তমান লক্ষ্য:",
+      "Alim 2027 and Shorhe Bekaya, with the hope of continuing on to Dawra-e Hadith, In Sha Allah.": "আলিম ২০২৭ ও শরহে বেকায়া, এরপর দাওরায়ে হাদিসে এগিয়ে যাওয়ার আশা, ইন শা আল্লাহ।",
+      "See my future plans ↓": "আমার ভবিষ্যৎ পরিকল্পনা দেখুন ↓",
+      /* Apps: search, filters, cards */
+      "My apps": "আমার অ্যাপসমূহ",
+      "All of my Android apps in one place. Tap Download on any card to get the latest version directly in Chrome.": "আমার সব অ্যান্ড্রয়েড অ্যাপ এক জায়গায়। যেকোনো কার্ডে ডাউনলোড চাপলেই Chrome-এ সরাসরি সর্বশেষ সংস্করণ পাবেন।",
+      "Search apps": "অ্যাপ খুঁজুন",
+      "Search apps by name or feature...": "অ্যাপের নাম বা ফিচার লিখে খুঁজুন...",
+      "Clear search": "খোঁজা মুছুন",
+      "Filter apps by category": "বিভাগ অনুযায়ী অ্যাপ ফিল্টার করুন",
+      "All apps": "সব অ্যাপ",
+      "Communication": "যোগাযোগ",
+      "Family & safety": "পরিবার ও নিরাপত্তা",
+      "Utilities": "ইউটিলিটি",
+      "Media": "মিডিয়া",
+      "Games": "গেম",
+      "Islamic lifestyle": "ইসলামি জীবনধারা",
+      "AI": "এআই",
+      "Temp mail": "টেম্প মেইল",
+      "A free temporary email (temp mail) address in one tap — copy it, receive mail in the inbox, and delete it when you are done. No sign-in needed.": "এক ট্যাপেই ফ্রি অস্থায়ী ইমেইল (টেম্প মেইল) ঠিকানা — কপি করুন, ইনবক্সে মেইল পান, আর কাজ শেষ হলে মুছে ফেলুন। কোনো সাইন-ইন লাগবে না।",
+      "Prayer times with Hijri, Gregorian and Bengali dates, Quran and 15-line Hifzul Quran, Qibla, Tasbih, duas, 99 Names, Zakat and an Islamic Kitab library.": "হিজরি, ইংরেজি ও বাংলা তারিখসহ নামাজের সময়, কুরআন ও ১৫ লাইনের হিফজুল কুরআন, কিবলা, তাসবিহ, দোয়া, আল্লাহর ৯৯ নাম, যাকাত এবং ইসলামি কিতাবের লাইব্রেরি।",
+      "A messaging app for chats, groups, saved messages, voice calls and video calls, with its own fast and friendly identity.": "চ্যাট, গ্রুপ, সেভ করা মেসেজ, ভয়েস কল ও ভিডিও কলের জন্য মেসেজিং অ্যাপ — নিজস্ব দ্রুত ও বন্ধুসুলভ পরিচিতি নিয়ে।",
+      "A parent app for transparent family safety, with screen-time rules, app controls, location, alerts and reports.": "স্বচ্ছ পারিবারিক নিরাপত্তার জন্য প্যারেন্ট অ্যাপ — স্ক্রিন-টাইমের নিয়ম, অ্যাপ নিয়ন্ত্রণ, লোকেশন, সতর্কবার্তা ও রিপোর্টসহ।",
+      "A camera app with photo and video controls, creative styles, a gallery and pairing support for THIRD EYE.": "ছবি ও ভিডিও নিয়ন্ত্রণ, সৃজনশীল স্টাইল, গ্যালারি এবং THIRD EYE-এর সঙ্গে পেয়ারিং সুবিধাসহ ক্যামেরা অ্যাপ।",
+      "Browser & privacy": "ব্রাউজার ও গোপনীয়তা",
+      "A privacy-focused browser with tabs, bookmarks, history, ad and tracker blocking, incognito mode and an auto-close timer.": "গোপনীয়তাকেন্দ্রিক ব্রাউজার — ট্যাব, বুকমার্ক, হিস্ট্রি, বিজ্ঞাপন ও ট্র্যাকার ব্লকিং, ইনকগনিটো মোড এবং অটো-ক্লোজ টাইমারসহ।",
+      "Parent + Child": "প্যারেন্ট + চাইল্ড",
+      "Two companion apps for pairing a parent and child device and managing transparent family-safety policies.": "প্যারেন্ট ও শিশুর ডিভাইস পেয়ার করা এবং স্বচ্ছ পারিবারিক নিরাপত্তা নীতি পরিচালনার জন্য দুটি সঙ্গী অ্যাপ।",
+      "Utility": "ইউটিলিটি",
+      "Check devices connected to a supported Tenda home router and follow per-device and monthly internet usage.": "সমর্থিত Tenda হোম রাউটারে সংযুক্ত ডিভাইসগুলো দেখুন এবং ডিভাইসভিত্তিক ও মাসিক ইন্টারনেট ব্যবহার অনুসরণ করুন।",
+      "A lightweight YouTube experience with Home, Shorts, Subscriptions, Library, search and desktop-mode controls.": "হালকা YouTube অভিজ্ঞতা — হোম, শর্টস, সাবস্ক্রিপশন, লাইব্রেরি, সার্চ ও ডেস্কটপ-মোড নিয়ন্ত্রণসহ।",
+      "Privacy utility": "গোপনীয়তা ইউটিলিটি",
+      "A connection and DNS-protection app with server setup options for a more private browsing experience.": "আরও গোপন ব্রাউজিং অভিজ্ঞতার জন্য সার্ভার সেটআপের সুবিধাসহ সংযোগ ও DNS-সুরক্ষা অ্যাপ।",
+      "Organize multiple app instances in one grid, using Android work-profile support where it is available.": "একটি গ্রিডেই একাধিক অ্যাপ ইনস্ট্যান্স সাজান — যেখানে পাওয়া যায় সেখানে অ্যান্ড্রয়েড ওয়ার্ক-প্রোফাইল সুবিধা ব্যবহার করে।",
+      "Automation": "অটোমেশন",
+      "Create multiple movable tap targets with custom delays, sizes and hold-press controls for repetitive tasks.": "বারবার করতে হয় এমন কাজের জন্য নিজের মতো ডিলে, আকার ও হোল্ড-প্রেস নিয়ন্ত্রণসহ একাধিক সরানো যায় এমন ট্যাপ টার্গেট তৈরি করুন।",
+      "A floating assistant bubble for approved app-opening, tap, hold and wait steps written in simple commands.": "সহজ কমান্ডে লেখা অনুমোদিত অ্যাপ-খোলা, ট্যাপ, হোল্ড ও অপেক্ষার ধাপের জন্য ভাসমান সহকারী বাবল।",
+      "Game": "গেম",
+      "A motorcycle riding game inspired by the roads and places of Bangladesh, with free-ride routes and checkpoints.": "বাংলাদেশের রাস্তা ও জায়গা থেকে অনুপ্রাণিত মোটরসাইকেল চালানোর গেম — ফ্রি-রাইড রুট ও চেকপয়েন্টসহ।",
+      "A simple calling app with a Bengali dial pad, contacts search, recent calls and favorites.": "বাংলা ডায়াল প্যাড, কন্টাক্ট খোঁজা, সাম্প্রতিক কল ও প্রিয় নম্বরসহ সহজ কলিং অ্যাপ।",
+      "বাংলায় AI চ্যাট — লিখে বা ভয়েসে প্রশ্ন করুন, উত্তর শুনুন, ছবি পাঠিয়ে এডিটের কথা বলুন। Bengali AI chat with voice input and output, image upload, chat history and a model picker. You add your own API key once, kept private on your phone.": "বাংলায় AI চ্যাট — লিখে বা ভয়েসে প্রশ্ন করুন, উত্তর শুনুন, ছবি পাঠিয়ে এডিটের কথা বলুন। ভয়েস ইনপুট ও আউটপুট, ছবি আপলোড, চ্যাট হিস্ট্রি ও মডেল পিকারসহ। নিজের API key একবারই যোগ করুন — সেটি আপনার ফোনেই গোপন থাকবে।",
+      "No matching apps found": "কোনো মিল থাকা অ্যাপ পাওয়া যায়নি",
+      "Try another name or category.": "অন্য নাম বা বিভাগ দিয়ে চেষ্টা করুন।",
+      "Reset Filters": "ফিল্টার রিসেট করুন",
+      "More ideas in progress": "আরও যেসব আইডিয়া চলমান",
+      "A community platform idea for bringing people together in a safe, respectful circle.": "মানুষকে নিরাপদ ও সম্মানজনক একটি বৃত্তে একসঙ্গে আনার কমিউনিটি প্ল্যাটফর্মের আইডিয়া।",
+      "A language-bridge idea to help people understand one another across Bengali, English, Urdu and Arabic.": "বাংলা, ইংরেজি, উর্দু ও আরবি ভাষার মানুষকে একে অপরকে বুঝতে সাহায্য করার ভাষা-সেতুর আইডিয়া।",
+      /* Smart Mail */
+      "Smart Mail — free temp mail": "Smart Mail — ফ্রি টেম্প মেইল",
+      /* Skills */
+      "Skills I work with": "আমি যেসব দক্ষতায় কাজ করি",
+      "Four areas where I create, design, and keep improving every day.": "চারটি ক্ষেত্র, যেখানে আমি প্রতিদিন তৈরি করি, ডিজাইন করি এবং নিজেকে আরও উন্নত করি।",
+      "Android App Development": "অ্যান্ড্রয়েড অ্যাপ ডেভেলপমেন্ট",
+      "Building real, working Android apps — messaging, family safety, utilities and more — with clean, modern, easy-to-use interfaces.": "সত্যিকারের কার্যকর অ্যান্ড্রয়েড অ্যাপ তৈরি — মেসেজিং, পরিবার নিরাপত্তা, ইউটিলিটি ও আরও অনেক কিছু — পরিষ্কার, আধুনিক ও সহজে ব্যবহারযোগ্য ইন্টারফেসসহ।",
+      "Messaging": "মেসেজিং",
+      "Family safety": "পরিবার নিরাপত্তা",
+      "Logo & Graphic Design": "লোগো ও গ্রাফিক ডিজাইন",
+      "Logos and graphics with their own identity — modern, beautiful, and professional, made to be remembered.": "নিজস্ব পরিচিতিসহ লোগো ও গ্রাফিক্স — আধুনিক, সুন্দর ও পেশাদার, মনে রাখার মতো করে তৈরি।",
+      "App icons": "অ্যাপ আইকন",
+      "Logo marks": "লোগো মার্ক",
+      "Social graphics": "সোশ্যাল গ্রাফিক্স",
+      "AI Image & Video Creation": "এআই ছবি ও ভিডিও তৈরি",
+      "Creating images and videos with AI — stories, scenes and short films that carry a message.": "এআই দিয়ে ছবি ও ভিডিও তৈরি — গল্প, দৃশ্য ও বার্তাবাহী শর্ট ফিল্ম।",
+      "AI images": "এআই ছবি",
+      "Short videos": "শর্ট ভিডিও",
+      "Story scenes": "গল্পের দৃশ্য",
+      "YouTube & Islamic Content": "YouTube ও ইসলামি কনটেন্ট",
+      "Editing videos and sharing Islamic history, Quranic lessons and guidance — for adults and for children alike.": "ভিডিও এডিট করা এবং ইসলামি ইতিহাস, কুরআনের শিক্ষা ও দিকনির্দেশনা শেয়ার করা — বড়দের জন্যও, শিশুদের জন্যও।",
+      "Video editing": "ভিডিও এডিটিং",
+      "Islamic history": "ইসলামি ইতিহাস",
+      "Children's stories": "শিশুদের গল্প",
+      /* Journey */
+      "Where I am, and where I am going": "আমি এখন কোথায়, আর কোথায় যাচ্ছি",
+      "Learning is the foundation of everything I do — in my studies, and in everything I build.": "শেখাই আমার সব কাজের ভিত্তি — পড়াশোনায়ও, আর যা কিছু তৈরি করি তাতেও।",
+      "Islamic studies": "ইসলামি পড়াশোনা",
+      "Studying Arabic, Hadith, Fiqh and Tafsir, working towards Alim 2027 and Shorhe Bekaya.": "আরবি, হাদিস, ফিকহ ও তাফসির পড়ছি, আলিম ২০২৭ ও শরহে বেকায়ার দিকে এগিয়ে যাচ্ছি।",
+      "Technology & design": "প্রযুক্তি ও ডিজাইন",
+      "Learning Android development, design and AI media — and shipping real apps and content from my phone.": "অ্যান্ড্রয়েড ডেভেলপমেন্ট, ডিজাইন ও এআই মিডিয়া শিখছি — আর ফোন থেকেই সত্যিকারের অ্যাপ ও কনটেন্ট প্রকাশ করছি।",
+      "The road ahead": "সামনের পথ",
+      "To continue to Dawra-e Hadith and to build software and platforms that serve Islam and benefit people, In Sha Allah.": "দাওরায়ে হাদিস পর্যন্ত এগিয়ে যাওয়া এবং এমন সফটওয়্যার ও প্ল্যাটফর্ম তৈরি করা, যা ইসলামের সেবা করে ও মানুষের উপকারে আসে, ইন শা আল্লাহ।",
+      /* Future plans */
+      "My future plans": "আমার ভবিষ্যৎ পরিকল্পনা",
+      "Where I want to go next — in my studies, in technology, and in the work I share with people.": "এরপর আমি কোথায় যেতে চাই — পড়াশোনায়, প্রযুক্তিতে, আর মানুষের সঙ্গে ভাগ করে নেওয়া কাজে।",
+      "My future is not choosing between": "আমার ভবিষ্যৎ মানে",
+      "Islamic knowledge": "ইসলামি জ্ঞান",
+      "and": "ও",
+      "technology": "প্রযুক্তির",
+      "— it is bringing the two together, In Sha Allah.": "মধ্যে যেকোনো একটিকে বেছে নেওয়া নয় — বরং দুটোকেই একসঙ্গে আনা, ইন শা আল্লাহ।",
+      "I want to keep growing as a student while building modern software and digital platforms that genuinely benefit people in their daily lives.": "আমি ছাত্র হিসেবে এগিয়ে যেতে চাই, পাশাপাশি এমন আধুনিক সফটওয়্যার ও ডিজিটাল প্ল্যাটফর্ম তৈরি করতে চাই যা মানুষের দৈনন্দিন জীবনে সত্যিই উপকারে আসে।",
+      "Continue my Islamic studies": "আমার ইসলামি পড়াশোনা চালিয়ে যাওয়া",
+      "— পড়াশোনা চালিয়ে যাওয়া": "",
+      "Complete": "সম্পন্ন করব",
+      "Alim 2027": "আলিম ২০২৭",
+      "Shorhe Bekaya": "শরহে বেকায়া",
+      ", then continue on to": ", এরপর এগিয়ে যাব",
+      "Dawra-e Hadith": "দাওরায়ে হাদিসে",
+      ", In Sha Allah — going deeper into Arabic, Nahw, Sarf, Fiqh, Hadith, Tafsir, Islamic history and Arabic literature.": ", ইন শা আল্লাহ — আরবি, নাহু, সরফ, ফিকহ, হাদিস, তাফসির, ইসলামি ইতিহাস ও আরবি সাহিত্যে আরও গভীরে যাব।",
+      "Bring faith and technology together": "দ্বীন ও প্রযুক্তিকে একসঙ্গে আনা",
+      "— দ্বীন ও প্রযুক্তি একসাথে": "",
+      "Build software and platforms that serve Islamic education and help people in real life — useful, honest tools made with Islamic values at the centre.": "এমন সফটওয়্যার ও প্ল্যাটফর্ম তৈরি করা যা ইসলামি শিক্ষার সেবা করে ও বাস্তব জীবনে মানুষকে সাহায্য করে — ইসলামি মূল্যবোধকে কেন্দ্রে রেখে তৈরি উপকারী ও সৎ টুল।",
+      "Grow my apps into real platforms": "আমার অ্যাপগুলোকে সত্যিকারের প্ল্যাটফর্মে বড় করা",
+      "— অ্যাপগুলোকে বড় করা": "",
+      "Keep improving": "আরও উন্নত করে যাব",
+      "for real messaging and calls, my family-safety and privacy tools, and turn ideas like": "-কে সত্যিকারের মেসেজিং ও কলের জন্য, আমার পরিবার-নিরাপত্তা ও গোপনীয়তার টুলগুলোকে এগিয়ে নেব, এবং",
+      "into working products people can use.": "-এর মতো আইডিয়াগুলোকে মানুষের ব্যবহারের মতো কার্যকর পণ্যে রূপ দেব।",
+      "Create and share beneficial content": "উপকারী কনটেন্ট তৈরি ও শেয়ার করা",
+      "— উপকারী কনটেন্ট তৈরি": "",
+      "Grow my channels with Islamic history, lessons and guidance, keep creating with AI image and video — and finish": "ইসলামি ইতিহাস, শিক্ষা ও দিকনির্দেশনা দিয়ে আমার চ্যানেলগুলো বড় করব, এআই ছবি ও ভিডিও তৈরি চালিয়ে যাব — এবং শেষ করব",
+      ", a motorcycle game inspired by the roads of Bangladesh.": ", বাংলাদেশের রাস্তা থেকে অনুপ্রাণিত একটি মোটরসাইকেল গেম।",
+      /* Channels & accounts */
+      "Find me online": "অনলাইনে আমাকে খুঁজুন",
+      "— আমার সব অ্যাকাউন্ট": "",
+      "All of my accounts in one place — my YouTube channels, Facebook Pages, Instagram, TikTok, LinkedIn, Fiverr and more. Tap any card to visit.": "আমার সব অ্যাকাউন্ট এক জায়গায় — YouTube চ্যানেল, ফেসবুক পেজ, Instagram, TikTok, LinkedIn, Fiverr ও আরও অনেক কিছু। যেকোনো কার্ডে চাপ দিলেই দেখতে পারবেন।",
+      "YouTube · Bengali": "YouTube · বাংলা",
+      "Islamic history, signs of the Day of Judgement, lessons from the Quran and Hadith, and guidance for life.": "ইসলামি ইতিহাস, কিয়ামতের লক্ষণ, কুরআন ও হাদিস থেকে শিক্ষা এবং জীবনের দিকনির্দেশনা।",
+      "Quran & Hadith": "কুরআন ও হাদিস",
+      "Guidance": "দিকনির্দেশনা",
+      "Visit on YouTube": "YouTube-এ দেখুন",
+      "YouTube · English": "YouTube · ইংরেজি",
+      "The wonders of nature in English — deep oceans, wildlife, and the amazing world Allah has created.": "ইংরেজিতে প্রকৃতির বিস্ময় — গভীর মহাসাগর, বন্যপ্রাণী এবং আল্লাহর সৃষ্ট অসাধারণ জগৎ।",
+      "Nature": "প্রকৃতি",
+      "Wildlife": "বন্যপ্রাণী",
+      "Ocean": "মহাসাগর",
+      "YouTube · Life stories": "YouTube · জীবনের গল্প",
+      "Life stories and lessons for adults, told in the language of home — Satkhira's own dialect.": "বড়দের জন্য জীবনের গল্প ও শিক্ষা, ঘরের ভাষায় বলা — সাতক্ষীরার নিজস্ব উপভাষায়।",
+      "Life stories": "জীবনের গল্প",
+      "Education": "শিক্ষা",
+      "Facebook, Instagram, TikTok & more": "Facebook, Instagram, TikTok ও আরও অনেক কিছু",
+      "— every account, one tap away.": "— প্রতিটি অ্যাকাউন্ট, এক ট্যাপ দূরে।",
+      "Facebook Page": "ফেসবুক পেজ",
+      "· Bisheshon": "",
+      "Rohossholok videos on Facebook": "ফেসবুকে রহস্যলোকের ভিডিও",
+      "Natu World videos on Facebook": "ফেসবুকে Natu World-এর ভিডিও",
+      "Android Developer · Designer · AI Video Creator": "অ্যান্ড্রয়েড ডেভেলপার · ডিজাইনার · এআই ভিডিও নির্মাতা",
+      "@omarfaruk_76 — apps, logos, AI video & editing": "@omarfaruk_76 — অ্যাপ, লোগো, এআই ভিডিও ও এডিটিং",
+      "@0188565a-rgb — code & websites": "@0188565a-rgb — কোড ও ওয়েবসাইট",
+      "Email": "ইমেইল",
+      /* Contact & footer */
+      "Let's build something beneficial": "চলুন উপকারী কিছু গড়ি",
+      "Have an app idea, need a logo, or want to talk about a project? Choose a topic or send me an email — I would be glad to hear from you.": "অ্যাপের আইডিয়া আছে, লোগো দরকার, নাকি কোনো প্রজেক্ট নিয়ে কথা বলতে চান? একটি বিষয় বেছে নিন বা আমাকে ইমেইল পাঠান — আপনার কথা শুনতে পেরে খুশি হব।",
+      "Email topics": "ইমেইলের বিষয়",
+      "I have an app idea": "আমার একটি অ্যাপের আইডিয়া আছে",
+      "Logo or design": "লোগো বা ডিজাইন",
+      "Video or content": "ভিডিও বা কনটেন্ট",
+      "Send me an email": "আমাকে ইমেইল পাঠান",
+      "Copy email address": "ইমেইল ঠিকানা কপি করুন",
+      "Copied ✓": "কপি হয়েছে ✓",
+      "· Satkhira, Bangladesh": "· সাতক্ষীরা, বাংলাদেশ",
+      "Footer": "ফুটার",
+      "Back to top": "উপরে ফিরুন"
+    }
+  };
+
+  /* Extra search keywords (both languages) so an app is found by feature,
+     whichever language the page is currently showing. */
+  var SEARCH_KEYWORDS = {
+    "Smart Mail": "temp mail temporary email inbox টেম্প মেইল অস্থায়ী ইমেইল ইনবক্স",
+    "Omar Connect": "chat message group voice video call চ্যাট মেসেজ গ্রুপ কল ভিডিও কল",
+    "THIRD EYE Parent": "parent child safety screen time location প্যারেন্ট শিশু নিরাপত্তা স্ক্রিন টাইম লোকেশন",
+    "CAMERA": "photo video gallery ক্যামেরা ছবি ভিডিও গ্যালারি",
+    "Omar Shield": "browser privacy ad blocker incognito ব্রাউজার গোপনীয়তা বিজ্ঞাপন ব্লক",
+    "Omar Parental Control": "parent child safety family প্যারেন্ট শিশু পরিবার নিরাপত্তা",
+    "Router Monitor": "wifi router internet usage devices ওয়াইফাই রাউটার ইন্টারনেট",
+    "YouTube Go": "youtube shorts video ইউটিউব শর্টস ভিডিও",
+    "Omar VPN": "vpn dns privacy connection ভিপিএন গোপনীয়তা সংযোগ",
+    "DUEL Multiple Apps": "clone dual multiple accounts work profile ক্লোন ডুয়াল একাধিক অ্যাকাউন্ট",
+    "Auto Clicker": "auto tap click automation অটো ট্যাপ ক্লিক অটোমেশন",
+    "Omar Robot": "assistant automation bubble commands সহকারী অটোমেশন কমান্ড",
+    "Omar Moto World": "motorcycle bike game racing মোটরসাইকেল বাইক গেম রেসিং",
+    "Omar Call": "call dial pad contacts phone কল ডায়াল কন্টাক্ট ফোন",
+    "Practicing Muslim": "prayer namaz salah quran hifz qibla tasbih dua zakat kitab hijri islamic নামাজ কুরআন হিফজ কিবলা তাসবিহ দোয়া যাকাত কিতাব হিজরি ইসলামি",
+    "Omar AI Chat": "ai chat voice image upload api key bengali model এআই চ্যাট ভয়েস ছবি আপলোড বাংলা মডেল"
+  };
+
+  var currentLanguage = "en";
+  try {
+    var savedLanguage = window.localStorage.getItem("preferred_language");
+    if (savedLanguage === "bn" || savedLanguage === "en") currentLanguage = savedLanguage;
+  } catch (e) { /* storage unavailable: keep English for this visit */ }
+
+  function translateString(source, lang) {
+    var dict = TRANSLATIONS[lang] || {};
+    if (Object.prototype.hasOwnProperty.call(dict, source)) return dict[source];
+    if (lang === "bn" && source.indexOf("Download") === 0) {
+      return source.replace("Download", "ডাউনলোড")
+        .replace("Android APK", "অ্যান্ড্রয়েড APK")
+        .replace("Parent APK", "প্যারেন্ট APK")
+        .replace("Child APK", "চাইল্ড APK");
+    }
+    return source;
+  }
+
+  /* Remember every text node and translatable attribute exactly as authored,
+     so toggling back and forth always restores the original wording. */
+  var textEntries = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node) {
+      var parent = node.parentElement;
+      if (!parent || parent.closest("script,style,.lang-toggle")) return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  while (walker.nextNode()) {
+    var textNode = walker.currentNode;
+    var raw = textNode.nodeValue;
+    var core = raw.trim();
+    textEntries.push({
+      node: textNode,
+      core: core,
+      leading: raw.slice(0, raw.indexOf(core)),
+      trailing: raw.slice(raw.indexOf(core) + core.length)
+    });
+  }
+  var attrEntries = [];
+  document.querySelectorAll("[placeholder],[aria-label],[alt]").forEach(function(el) {
+    ["placeholder", "aria-label", "alt"].forEach(function(attr) {
+      var value = el.getAttribute(attr);
+      if (value && value.trim()) attrEntries.push({ el: el, attr: attr, core: value.trim() });
+    });
+  });
+
+  /* Bilingual search index per app card: original text + both translations
+     + feature keywords, captured before any language is applied. */
+  document.querySelectorAll("#appGrid .app-card").forEach(function(card) {
+    var titleEl = card.querySelector("h3");
+    var title = titleEl ? titleEl.textContent.trim() : "";
+    var parts = [card.textContent, SEARCH_KEYWORDS[title] || ""];
+    textEntries.forEach(function(entry) {
+      if (card.contains(entry.node)) {
+        parts.push(translateString(entry.core, "en"), translateString(entry.core, "bn"));
+      }
+    });
+    card.dataset.searchText = parts.join(" ").toLowerCase();
+  });
+
+  var langButtons = document.querySelectorAll(".lang-toggle button[data-lang]");
+  function applyLanguage(lang) {
+    currentLanguage = (lang === "bn") ? "bn" : "en";
+    document.documentElement.lang = currentLanguage;
+    document.title = currentLanguage === "bn" ? "ওমর ফারুক" : "Omar Faruk";
+    try { window.localStorage.setItem("preferred_language", currentLanguage); } catch (e) {}
+    textEntries.forEach(function(entry) {
+      var translated = translateString(entry.core, currentLanguage);
+      entry.node.nodeValue = translated ? entry.leading + translated + entry.trailing : "";
+    });
+    attrEntries.forEach(function(entry) {
+      entry.el.setAttribute(entry.attr, translateString(entry.core, currentLanguage));
+    });
+    langButtons.forEach(function(button) {
+      var active = button.getAttribute("data-lang") === currentLanguage;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (typeof updateApps === "function" && typeof searchInput !== "undefined" && searchInput) updateApps();
+    if (typeof copyBtn !== "undefined" && copyBtn) {
+      copyBtn.textContent = translateString("Copy email address", currentLanguage);
+    }
+  }
+  langButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      applyLanguage(button.getAttribute("data-lang"));
+    });
+  });
+
+
   /* Gold scroll-progress line */
   var progress = document.getElementById("progress");
   function updateProgress(){
@@ -1611,18 +2067,25 @@ footer nav a:hover{color:var(--gold-bright)}
   var noResults = document.getElementById("noResults");
   var activeFilter = "all";
 
+  var clearSearch = document.getElementById("clearSearch");
   function updateApps(){
     var query = searchInput.value.trim().toLowerCase();
     var visible = 0;
     appCards.forEach(function(card){
       var matchesCategory = activeFilter === "all" || card.getAttribute("data-cat") === activeFilter;
-      var matchesSearch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+      var haystack = card.dataset.searchText || card.textContent.toLowerCase();
+      var matchesSearch = !query || haystack.indexOf(query) !== -1;
       var show = matchesCategory && matchesSearch;
       card.hidden = !show;
       if (show) visible++;
     });
     noResults.hidden = visible !== 0;
-    if (visible === appCards.length) {
+    clearSearch.hidden = searchInput.value.length === 0;
+    if (currentLanguage === "bn") {
+      appCount.textContent = visible === appCards.length
+        ? "সব " + visible + "টি অ্যাপ দেখানো হচ্ছে।"
+        : visible + "টি অ্যাপ দেখানো হচ্ছে।";
+    } else if (visible === appCards.length) {
       appCount.textContent = "Showing all " + visible + " apps.";
     } else if (visible === 1) {
       appCount.textContent = "Showing 1 app.";
@@ -1640,15 +2103,30 @@ footer nav a:hover{color:var(--gold-bright)}
     });
   });
   searchInput.addEventListener("input", updateApps);
+  clearSearch.addEventListener("click", function(){
+    searchInput.value = "";
+    updateApps();
+    searchInput.focus();
+  });
+  document.getElementById("resetFilters").addEventListener("click", function(){
+    searchInput.value = "";
+    activeFilter = "all";
+    filterButtons.forEach(function(item){
+      item.setAttribute("aria-pressed", item.getAttribute("data-filter") === "all" ? "true" : "false");
+    });
+    updateApps();
+    searchInput.focus();
+  });
   updateApps();
+  applyLanguage(currentLanguage);
 
   /* Copy email */
   var copyBtn = document.getElementById("copyEmail");
   var email = "0188565a@gmail.com";
   copyBtn.addEventListener("click", function(){
     function done(){
-      copyBtn.textContent = "Copied ✓";
-      setTimeout(function(){ copyBtn.textContent = "Copy email address"; }, 2200);
+      copyBtn.textContent = translateString("Copied ✓", currentLanguage);
+      setTimeout(function(){ copyBtn.textContent = translateString("Copy email address", currentLanguage); }, 2200);
     }
     function fallback(){
       var ta = document.createElement("textarea");

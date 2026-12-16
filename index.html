@@ -68,18 +68,21 @@ button{cursor:pointer;min-height:44px}
   box-shadow:0 0 14px rgba(240,205,126,.65);
 }
 
-/* ---------- Navigation ---------- */
+/* ---------- Navigation: compact single-row sticky header ---------- */
 .site-nav{
-  position:sticky;top:0;z-index:40;
-  background:rgba(5,10,8,.82);backdrop-filter:blur(16px) saturate(1.3);
-  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,13,12,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(212,175,55,.2);
 }
-.site-nav .wrap{
-  display:flex;align-items:center;gap:8px;padding:10px 0;
+.site-nav .wrap{width:min(1280px,100% - 32px)}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;height:64px;
 }
 .brand{
-  display:inline-flex;align-items:center;gap:11px;margin-right:auto;
-  text-decoration:none;color:var(--ink);min-height:44px;
+  display:inline-flex;align-items:center;gap:11px;flex:0 0 auto;
+  text-decoration:none;color:var(--ink);min-height:44px;white-space:nowrap;
 }
 .brand-mark{
   width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center;
@@ -87,27 +90,138 @@ button{cursor:pointer;min-height:44px}
   color:#241a02;background:linear-gradient(140deg,var(--gold-bright),#c2912f);
   box-shadow:0 8px 22px rgba(217,168,63,.35);
 }
-.brand-text{line-height:1.15}
+.brand-text{line-height:1.15;white-space:nowrap}
 .brand-text strong{display:block;font-size:.98rem;font-weight:800;letter-spacing:.01em}
 .brand-text span{
   display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;
   text-transform:uppercase;color:var(--gold-text);
 }
-.site-nav .nav-links{display:flex;align-items:center;gap:4px}
+/* Desktop center links: clean text with a gold hover underline */
+.nav-center{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(10px,1.5vw,24px);min-width:0;
+}
 .site-nav a.nav-item{
-  display:inline-flex;align-items:center;justify-content:center;min-height:42px;
-  padding:8px 14px;border-radius:999px;color:#c6ddd1;text-decoration:none;
-  font-size:.9rem;font-weight:600;transition:background .18s ease,color .18s ease;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  color:#c6ddd1;text-decoration:none;white-space:nowrap;
+  font-size:clamp(.8rem,.55vw + .45rem,.875rem);font-weight:500;
+  padding:6px 1px;transition:color .18s ease;
 }
-.site-nav a.nav-item:hover,.site-nav a.nav-item.active{background:rgba(234,255,246,.1);color:#fff}
-.site-nav a.apps-link{background:linear-gradient(135deg,var(--gold-bright),#c2912f);color:#2c1f04;font-weight:800}
-.site-nav a.apps-link:hover,.site-nav a.apps-link.active{
-  color:#2c1f04;filter:brightness(1.07);
-  background:linear-gradient(135deg,var(--gold-bright),#c2912f);
+.nav-center a.nav-item::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold-bright),#c89d3c);
+  transform:scaleX(0);transform-origin:left;transition:transform .22s ease;
 }
-.site-nav a.mail-link{border:1.5px solid rgba(232,194,104,.55);color:var(--gold-bright)}
-.site-nav a.mail-link:hover,.site-nav a.mail-link.active{background:rgba(232,194,104,.14);color:#ffe9b0}
-.site-nav a.mail-link svg{width:16px;height:16px;margin-right:7px;flex:0 0 auto}
+.nav-center a.nav-item:hover,.nav-center a.nav-item.active{color:#fff}
+.nav-center a.nav-item:hover::after,.nav-center a.nav-item.active::after{transform:scaleX(1)}
+/* Desktop right action group: uniform 36px height */
+.nav-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.site-nav a.apps-link,.site-nav a.mail-link{
+  height:36px;padding:0 16px;border-radius:999px;font-weight:600;
+  transition:filter .18s ease,background .18s ease,color .18s ease;
+}
+.site-nav a.apps-link{
+  background:linear-gradient(90deg,#e2b95b,#c89d3c);color:#000;
+  box-shadow:0 6px 18px rgba(200,157,60,.32);
+}
+.site-nav a.apps-link:hover,.site-nav a.apps-link.active{color:#000;filter:brightness(1.07)}
+.site-nav a.mail-link{border:1px solid rgba(212,175,55,.7);color:#e2b95b}
+.site-nav a.mail-link:hover,.site-nav a.mail-link.active{background:rgba(212,175,55,.1);color:#ffe9b0}
+.site-nav a.mail-link svg,.drawer-mail svg{width:16px;height:16px;margin-right:7px;flex:0 0 auto}
+.site-nav .lang-toggle{height:36px;margin-left:0;padding:2px}
+.site-nav .lang-toggle button{min-height:30px;min-width:0;padding:4px 12px;font-size:.85rem}
+/* Hamburger (mobile only) */
+.menu-btn{
+  display:none;width:40px;height:40px;min-height:40px;flex:0 0 auto;
+  place-items:center;border-radius:11px;cursor:pointer;
+  border:1px solid rgba(212,175,55,.65);background:rgba(212,175,55,.06);
+  transition:background .18s ease,border-color .18s ease;
+}
+.menu-btn:hover{background:rgba(212,175,55,.14)}
+.menu-btn .burger{position:relative;width:18px;height:14px;display:block}
+.menu-btn .burger span{
+  position:absolute;left:0;width:100%;height:2px;border-radius:999px;
+  background:#e2b95b;transition:transform .25s ease,opacity .2s ease,top .25s ease;
+}
+.menu-btn .burger span:nth-child(1){top:0}
+.menu-btn .burger span:nth-child(2){top:6px}
+.menu-btn .burger span:nth-child(3){top:12px}
+.site-nav.menu-open .menu-btn .burger span:nth-child(1){top:6px;transform:rotate(45deg)}
+.site-nav.menu-open .menu-btn .burger span:nth-child(2){opacity:0}
+.site-nav.menu-open .menu-btn .burger span:nth-child(3){top:6px;transform:rotate(-45deg)}
+/* Mobile navigation drawer */
+.mobile-drawer{
+  display:none;
+  background:rgba(11,14,13,.98);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(212,175,55,.25);
+  box-shadow:0 24px 48px rgba(0,0,0,.55);
+}
+.site-nav.menu-open .mobile-drawer{
+  display:block;animation:drawer-in .3s ease both;
+}
+@keyframes drawer-in{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:none}
+}
+.drawer-inner{padding:20px 0}
+.drawer-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drawer-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 16px;border-radius:12px;text-decoration:none;
+  font-size:.95rem;white-space:nowrap;
+  transition:filter .18s ease,background .18s ease,border-color .18s ease;
+}
+.drawer-apps{
+  background:linear-gradient(90deg,#e2b95b,#c89d3c);color:#000;font-weight:600;
+  box-shadow:0 8px 20px rgba(200,157,60,.3);
+}
+.drawer-apps:hover{filter:brightness(1.07)}
+.drawer-apps svg{width:17px;height:17px;flex:0 0 auto}
+.drawer-mail{border:1px solid rgba(212,175,55,.7);color:#e2b95b;font-weight:500}
+.drawer-mail:hover{background:rgba(212,175,55,.1)}
+.drawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.drawer-link{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;border-radius:12px;text-decoration:none;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);
+  color:#e5e7eb;font-size:.9rem;font-weight:500;white-space:nowrap;
+  transition:border-color .18s ease,background .18s ease,color .18s ease;
+}
+.drawer-link:hover,.drawer-link.active{
+  border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.07);color:#fff;
+}
+.drawer-link:last-child{grid-column:1/-1}
+.drawer-arrow{color:#e2b95b;font-size:.85rem;line-height:1;flex:0 0 auto}
+/* Below desktop: single-row bar with language pill + hamburger only */
+@media (max-width:1023.98px){
+  .nav-center{display:none}
+  .nav-actions a.apps-link,.nav-actions a.mail-link{display:none}
+  .menu-btn{display:grid}
+  .brand-text span{display:none}
+  .site-nav .lang-toggle{height:40px}
+  .site-nav .lang-toggle button{min-height:34px;padding:5px 13px}
+}
+@media (min-width:1024px){
+  .mobile-drawer,.site-nav.menu-open .mobile-drawer{display:none}
+}
+@media (max-width:420px){
+  .brand{gap:9px}
+  .brand-mark{width:36px;height:36px;border-radius:10px;font-size:.8rem}
+  .brand-text strong{font-size:.94rem}
+  .nav-bar{gap:10px}
+  .nav-actions{gap:8px}
+  .drawer-btn{padding:10px 8px;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-nav.menu-open .mobile-drawer{animation:none}
+  .menu-btn .burger span,.nav-center a.nav-item::after{transition:none}
+}
+/* Without JavaScript the drawer stays open on mobile so links remain reachable */
+html:not(.js) .menu-btn{display:none}
+@media (max-width:1023.98px){
+  html:not(.js) .mobile-drawer{display:block}
+}
 
 /* ---------- Hero ---------- */
 .hero{
@@ -779,9 +893,6 @@ footer nav a:hover{color:var(--gold-bright)}
 }
 
 /* ---------- Tablet & mobile ---------- */
-@media (max-width:1100px){
-  .site-nav a.nav-item{padding:8px 10px;font-size:.87rem}
-}
 @media (max-width:1020px){
   .service{grid-template-columns:92px 1fr}
   .service .chips{grid-column:2;justify-content:flex-start}
@@ -794,11 +905,7 @@ footer nav a:hover{color:var(--gold-bright)}
   .filters{padding-top:0}
 }
 @media (max-width:860px){
-  section{scroll-margin-top:126px;padding-top:64px}
-  .site-nav .wrap{flex-wrap:wrap;justify-content:center;row-gap:4px}
-  .brand{margin-right:0;width:100%;justify-content:center}
-  .site-nav .nav-links{flex-wrap:wrap;justify-content:center}
-  .site-nav a.nav-item{padding:8px 12px;font-size:.87rem}
+  section{scroll-margin-top:76px;padding-top:64px}
   .hero-inner{grid-template-columns:1fr;gap:48px;padding:52px 0 60px}
   .hero-art{margin-right:16px}
   .hero-art img{aspect-ratio:4/3}
@@ -906,18 +1013,10 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
 }
 @media (max-width:1120px){
   .brand-text span{display:none}
-  .site-nav a.nav-item{padding:8px 8px;font-size:.85rem}
-  .lang-toggle button{min-width:46px;padding:6px 11px}
-}
-@media (max-width:980px){
-  .site-nav .wrap{flex-wrap:wrap;justify-content:center;row-gap:4px}
-  .brand{margin-right:0;width:100%;justify-content:center}
-  .site-nav .nav-links{flex-wrap:wrap;justify-content:center}
 }
 
 /* ---------- Book Library ---------- */
 .site-nav a.nav-item{white-space:nowrap}
-@media (max-width:1240px){.site-nav a.nav-item{padding:8px 7px;font-size:.84rem}}
 .book-search-wrap{position:relative;max-width:640px}
 .book-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:50;background:var(--surface-2);border:1.5px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-height:min(70vh,560px);overflow-y:auto}
 .book-suggest[hidden]{display:none}
@@ -970,26 +1069,48 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 
-<nav class="site-nav" aria-label="Website sections">
-  <div class="wrap">
+<nav class="site-nav" id="siteNav" aria-label="Website sections">
+  <div class="wrap nav-bar">
     <a class="brand" href="#top" aria-label="Omar Faruk — back to top">
       <span class="brand-mark" aria-hidden="true">OF</span>
       <span class="brand-text"><strong>Omar Faruk</strong><span>Student · Developer · Designer</span></span>
     </a>
-    <div class="nav-links">
-    <a class="nav-item" href="#about">About</a>
-    <a class="nav-item apps-link" href="#apps">My Apps</a>
-    <a class="nav-item" href="#books">Books</a>
-    <a class="nav-item mail-link" href="#smart-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Smart Mail</a>
-    <a class="nav-item" href="#work">Skills</a>
-    <a class="nav-item" href="#journey">Journey</a>
-    <a class="nav-item" href="#future">Future Plans</a>
-    <a class="nav-item" href="#channels">Accounts</a>
-    <a class="nav-item" href="#contact">Contact</a>
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
-      <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাং</button>
+    <div class="nav-center">
+      <a class="nav-item" href="#about">About</a>
+      <a class="nav-item" href="#books">Books</a>
+      <a class="nav-item" href="#work">Skills</a>
+      <a class="nav-item" href="#journey">Journey</a>
+      <a class="nav-item" href="#future">Future Plans</a>
+      <a class="nav-item" href="#channels">Accounts</a>
+      <a class="nav-item" href="#contact">Contact</a>
     </div>
+    <div class="nav-actions">
+      <a class="nav-item apps-link" href="#apps">My Apps</a>
+      <a class="nav-item mail-link" href="#smart-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Smart Mail</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাং</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileNav">
+    <div class="wrap drawer-inner">
+      <div class="drawer-actions">
+        <a class="drawer-btn drawer-apps" href="#apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>My Apps</a>
+        <a class="drawer-btn drawer-mail" href="#smart-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Smart Mail</a>
+      </div>
+      <div class="drawer-grid">
+        <a class="drawer-link" href="#about"><span>About</span><span class="drawer-arrow" aria-hidden="true">→</span></a>
+        <a class="drawer-link" href="#books"><span>Books</span><span class="drawer-arrow" aria-hidden="true">→</span></a>
+        <a class="drawer-link" href="#work"><span>Skills</span><span class="drawer-arrow" aria-hidden="true">→</span></a>
+        <a class="drawer-link" href="#journey"><span>Journey</span><span class="drawer-arrow" aria-hidden="true">→</span></a>
+        <a class="drawer-link" href="#future"><span>Future Plans</span><span class="drawer-arrow" aria-hidden="true">→</span></a>
+        <a class="drawer-link" href="#channels"><span>Accounts</span><span class="drawer-arrow" aria-hidden="true">→</span></a>
+        <a class="drawer-link" href="#contact"><span>Contact</span><span class="drawer-arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </nav>
@@ -1766,6 +1887,7 @@ html[lang="en"] body{font-family:"Archivo","Inter","Hind Siliguri",system-ui,san
       "Accounts": "অ্যাকাউন্টসমূহ",
       "Contact": "যোগাযোগ",
       "Language": "ভাষা",
+      "Menu": "মেনু",
       /* Hero */
       "— welcome": "— স্বাগতম",
       "Building useful technology with": "গড়ে তুলছি উপকারী প্রযুক্তি",
@@ -2479,6 +2601,37 @@ async function downloadBookDirectly(b){
 }
 window.downloadBookDirectly=downloadBookDirectly;
 renderGrid();
+})();
+</script>
+<script>
+/* Mobile navigation drawer: hamburger toggles it; any link click,
+   Escape, an outside tap, or widening to desktop closes it. */
+(function(){
+  var nav = document.getElementById("siteNav");
+  var btn = document.getElementById("menuBtn");
+  if (!nav || !btn) return;
+  function setOpen(open){
+    nav.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function(){
+    setOpen(!nav.classList.contains("menu-open"));
+  });
+  nav.querySelectorAll("a[href^='#']").forEach(function(link){
+    link.addEventListener("click", function(){ setOpen(false); });
+  });
+  document.addEventListener("click", function(e){
+    if (nav.classList.contains("menu-open") && !nav.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && nav.classList.contains("menu-open")){
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  window.addEventListener("resize", function(){
+    if (window.innerWidth >= 1024) setOpen(false);
+  });
 })();
 </script>
 </body>

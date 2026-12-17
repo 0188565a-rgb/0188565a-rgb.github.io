@@ -1,12 +1,18 @@
 {
-  "latestVersion": "1.0",
-  "versionCode": 10,
+  "latestVersion": "1.1",
+  "versionCode": 13,
   "releaseDate": "2026-12-17",
   "changelog": {
     "bn": [
+      "v1.1: নতুন হোম স্ক্রিন, সাজানো কিতাব স্ক্রিন, পারা ও পেজ দিয়ে হিফজের পৃষ্ঠা খোলা, আর ব্যাক বোতাম ঠিক করা হয়েছে।",
+      "নতুন হিফজুল কুরআন: আসল ১৫-লাইন হাফেজি মুসহাফের পৃষ্ঠা, সূরা ও পারা সূচি, বুকমার্ক ও পৃষ্ঠা উল্টানো রিডার।",
+      "ইন্টারনেট ছাড়াই এখন নামাজের সময়, হিজরি তারিখ ও পরবর্তী নামাজের কাউন্টডাউন দেখা যাবে।",
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v1.1: New home screen, redesigned Books screen, open Hefzul pages by Para and Page, and fixed Back button.",
+      "New Hefzul Quran: authentic 15-line Hafezi Mushaf pages, Surah and Para index, bookmarks and page-turning reader.",
+      "Prayer times, Hijri date and next-prayer countdown now work fully offline.",
       "Added in-app update system and direct kitab downloads."
     ]
   },

@@ -1,0 +1,20 @@
+{
+  "latestVersion": "1.0",
+  "versionCode": 9,
+  "releaseDate": "2026-12-17",
+  "changelog": {
+    "bn": [
+      "অ্যাপের ভেতর থেকেই আপডেট চেক করা যাবে — নতুন ভার্সন এলে সর্বশেষ আপডেটের বিবরণসহ জানানো হবে।",
+      "এখান থেকেই সরাসরি আপডেট অথবা টেলিগ্রাম চ্যানেল থেকে আপডেট — দুটি অপশনই থাকছে।",
+      "কিতাব সাজেশন ও কার্ড থেকে সরাসরি ডাউনলোড, ডাউনলোডের অগ্রগতি (0% → 100%) সেখানেই দেখা যাবে।"
+    ],
+    "en": [
+      "Check for updates inside the app — when a new version arrives you will see the full changelog.",
+      "Update directly from here, or from the Telegram channel — both options included.",
+      "Download Kitabs directly from suggestions and cards, with live 0% → 100% progress in place."
+    ]
+  },
+  "directDownloadUrl": "https://drive.google.com/uc?export=download&id=1P9yWCw7-7CkkKupLU3kNFXm3rH5OWUsL",
+  "telegramChannelUrl": "https://t.me/omarprivatebuilds",
+  "forceUpdate": false
+}

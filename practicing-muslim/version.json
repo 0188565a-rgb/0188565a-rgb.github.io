@@ -1,9 +1,10 @@
 {
-  "latestVersion": "1.4",
-  "versionCode": 16,
-  "releaseDate": "2026-12-17",
+  "latestVersion": "1.11",
+  "versionCode": 23,
+  "releaseDate": "2026-12-18",
   "changelog": {
     "bn": [
+      "v1.11: তাৎক্ষণিক নোটিফিকেশন, হিফজুল কুরআন আসল লেখায় বইয়ের মতো পৃষ্ঠা উল্টানোসহ, প্রতি ওয়াক্তে আজান, অবস্থানের ঠিক নাম, আর অ্যাপের আকার অনেক ছোট।",
       "v1.4: ঘোষণা নোটিফিকেশন সিস্টেম যোগ করা হয়েছে।",
       "v1.3: আপডেটের পর পুরোনো ভার্সন ও লাল ব্যাজ দেখানোর সমস্যা এবং ডাউনলোড করা কিতাব Chrome-এ খোলার সমস্যা ঠিক করা হয়েছে।",
       "v1.2: অফলাইনে কিতাব পড়া ও মুছে ফেলা, সরাসরি Gmail খোলা, দৈনিক আয়াত ও হাদিস নোটিফিকেশন, আর আপডেটের “পরে করুন” ঠিক করা হয়েছে।",
@@ -13,6 +14,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v1.11: Instant notifications, Hifzul Quran in real text with book-like page turning, azan for every prayer, exact place name, and a much smaller app size.",
       "v1.4: Added announcement notification system.",
       "v1.3: Fixed old version/red badge showing after update, and downloaded books opening in Chrome.",
       "v1.2: Offline book reading and delete, direct Gmail compose, daily Ayah & Hadith notification, and fixed update \"Later\" prompt.",

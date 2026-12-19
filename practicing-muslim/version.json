@@ -1,9 +1,10 @@
 {
-  "latestVersion": "1.15",
-  "versionCode": 27,
+  "latestVersion": "1.16",
+  "versionCode": 28,
   "releaseDate": "2026-12-19",
   "changelog": {
     "bn": [
+      "v1.16: নামাজের নিষিদ্ধ সময়ের অংশের রং কার্ডের সবুজ রঙের সঙ্গে মেলানো হয়েছে; নিষিদ্ধ সময় চললে ওই সময়ের পাশে লাল বাতি জ্বলবে-নিভবে আর সতর্কবার্তা দেখাবে। ব্যাক বাটনে এখন ঠিক আগের পর্দায় ফিরে যাবে — যেখান থেকে ঢুকেছিলেন সেখানেই, স্ক্রলসহ; হোমের একদম উপরে লাফ দেবে না।",
       "v1.15: হোম কার্ডে বর্তমান ওয়াক্ত ও নামাজের নিষিদ্ধ সময় (সূর্যোদয়, দ্বিপ্রহর (যাওয়াল), সূর্যাস্ত), রাত ৯টায় আত্মসমালোচনা পেজ পয়েন্ট, তাহাজ্জুদ বোনাস ও লেভেলসহ, ভবিষ্যৎ ওয়াক্তে ট্র্যাকারে টিক বন্ধ, লগইনে ইমেইল বার্তা, কুরআনে পারা খোলার ভুল ও পৃষ্ঠা উল্টানোর দিক ঠিক করা হয়েছে। যোগাযোগ পেজে এখন শুধু WhatsApp, ইমেইল ও ওয়েবসাইট বাটন থাকবে।",
       "v1.11: তাৎক্ষণিক নোটিফিকেশন, হিফজুল কুরআন আসল লেখায় বইয়ের মতো পৃষ্ঠা উল্টানোসহ, প্রতি ওয়াক্তে আজান, অবস্থানের ঠিক নাম, আর অ্যাপের আকার অনেক ছোট।",
       "v1.4: ঘোষণা নোটিফিকেশন সিস্টেম যোগ করা হয়েছে।",
@@ -15,6 +16,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v1.16: Prohibited prayer times now match the card's green colour; during a prohibited time a blinking red light and a warning appear beside it. Back now returns to the exact previous screen with its scroll position, instead of jumping to the top of Home.",
       "v1.15: Current prayer and prohibited prayer times (sunrise, midday (zawal), sunset) on the home card, 9 PM self-review page with points, Tahajjud bonus and levels, future prayers cannot be ticked in the tracker, sign-in email notice, Quran para opening and page-flip direction fixed. The contact page now shows only WhatsApp, Email and Website buttons.",
       "v1.11: Instant notifications, Hifzul Quran in real text with book-like page turning, azan for every prayer, exact place name, and a much smaller app size.",
       "v1.4: Added announcement notification system.",

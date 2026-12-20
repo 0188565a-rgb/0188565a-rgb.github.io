@@ -1,9 +1,10 @@
 {
-  "latestVersion": "1.17",
-  "versionCode": 29,
+  "latestVersion": "1.18",
+  "versionCode": 30,
   "releaseDate": "2026-12-20",
   "changelog": {
     "bn": [
+      "v1.18: সূর্যোদয়ের নিষিদ্ধ সময় শেষ হলে যাওয়ালের আগ পর্যন্ত হোম কার্ডে বর্তমান ওয়াক্ত হিসেবে চাশত (দোহা) দেখাবে, সময়সীমা ও বাকি সময়সহ। ফজর সূর্যোদয়েই শেষ, নিষিদ্ধ সময়ে কোনো ওয়াক্ত চলছে না দেখাবে।",
       "v1.17: ফজরের ওয়াক্তের হিসাব ঠিক করা হয়েছে — ফজর সূর্যোদয়েই শেষ হবে, যোহর পর্যন্ত নয়। সূর্যোদয়ের পর থেকে যোহরের আগ পর্যন্ত হোম কার্ডে দেখাবে এখন কোনো ওয়াক্ত চলছে না, আর যোহর শুরু হতে কত সময় বাকি। দ্বিপ্রহর (যাওয়াল) বাক্সের সময়ের লেখা বাক্সের বাইরে বেরিয়ে যাওয়াও ঠিক করা হয়েছে।",
       "v1.16: নামাজের নিষিদ্ধ সময়ের অংশের রং কার্ডের সবুজ রঙের সঙ্গে মেলানো হয়েছে; নিষিদ্ধ সময় চললে ওই সময়ের পাশে লাল বাতি জ্বলবে-নিভবে আর সতর্কবার্তা দেখাবে। ব্যাক বাটনে এখন ঠিক আগের পর্দায় ফিরে যাবে — যেখান থেকে ঢুকেছিলেন সেখানেই, স্ক্রলসহ; হোমের একদম উপরে লাফ দেবে না।",
       "v1.15: হোম কার্ডে বর্তমান ওয়াক্ত ও নামাজের নিষিদ্ধ সময় (সূর্যোদয়, দ্বিপ্রহর (যাওয়াল), সূর্যাস্ত), রাত ৯টায় আত্মসমালোচনা পেজ পয়েন্ট, তাহাজ্জুদ বোনাস ও লেভেলসহ, ভবিষ্যৎ ওয়াক্তে ট্র্যাকারে টিক বন্ধ, লগইনে ইমেইল বার্তা, কুরআনে পারা খোলার ভুল ও পৃষ্ঠা উল্টানোর দিক ঠিক করা হয়েছে। যোগাযোগ পেজে এখন শুধু WhatsApp, ইমেইল ও ওয়েবসাইট বাটন থাকবে।",
@@ -17,6 +18,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v1.18: After the sunrise prohibited time ends, the home card now shows Chasht (Duha) as the current prayer time until zawal, with its range and time left. Fajr still ends at sunrise, and prohibited windows show no prayer time running.",
       "v1.17: Fajr time fixed — Fajr now ends at sunrise, not at Dhuhr. Between sunrise and Dhuhr the home card shows that no prayer time is running, with the time left until Dhuhr begins. The midday (zawal) prohibited-time text no longer overflows its box.",
       "v1.16: Prohibited prayer times now match the card's green colour; during a prohibited time a blinking red light and a warning appear beside it. Back now returns to the exact previous screen with its scroll position, instead of jumping to the top of Home.",
       "v1.15: Current prayer and prohibited prayer times (sunrise, midday (zawal), sunset) on the home card, 9 PM self-review page with points, Tahajjud bonus and levels, future prayers cannot be ticked in the tracker, sign-in email notice, Quran para opening and page-flip direction fixed. The contact page now shows only WhatsApp, Email and Website buttons.",

@@ -1,9 +1,10 @@
 {
-  "latestVersion": "1.19",
-  "versionCode": 31,
+  "latestVersion": "1.20",
+  "versionCode": 32,
   "releaseDate": "2026-12-20",
   "changelog": {
     "bn": [
+      "v1.20: বিতর নামাজের ট্যাগ ঠিক করা হয়েছে — হানাফি মাযহাবে ওয়াজিব, অন্য মাযহাবে সুন্নতে মুয়াক্কাদা দেখাবে; নফল নয়।",
       "v1.19: সব ওয়াক্ত যোগ হয়েছে — ইশরাক, চাশত, আওয়াবিন, বিতর ও তাহাজ্জুদ সময়সীমাসহ নামাজের তালিকায় ও হোম কার্ডে দেখাবে। যে দেশে অ্যাপ ব্যবহার করবেন, সেই দেশের হিসাবের পদ্ধতি নিজে থেকে বেছে নেবে (বাংলাদেশে করাচি, সৌদিতে উম্মুল কুরা, আমেরিকায় ISNA ইত্যাদি); নিজে পদ্ধতি বেছে নিলে সেটাই থাকবে। অন্য দেশের শহর বেছে নিলে সেই শহরের টাইমজোন অনুযায়ী সময় দেখাবে।",
       "v1.18: সূর্যোদয়ের নিষিদ্ধ সময় শেষ হলে যাওয়ালের আগ পর্যন্ত হোম কার্ডে বর্তমান ওয়াক্ত হিসেবে চাশত (দোহা) দেখাবে, সময়সীমা ও বাকি সময়সহ। ফজর সূর্যোদয়েই শেষ, নিষিদ্ধ সময়ে কোনো ওয়াক্ত চলছে না দেখাবে।",
       "v1.17: ফজরের ওয়াক্তের হিসাব ঠিক করা হয়েছে — ফজর সূর্যোদয়েই শেষ হবে, যোহর পর্যন্ত নয়। সূর্যোদয়ের পর থেকে যোহরের আগ পর্যন্ত হোম কার্ডে দেখাবে এখন কোনো ওয়াক্ত চলছে না, আর যোহর শুরু হতে কত সময় বাকি। দ্বিপ্রহর (যাওয়াল) বাক্সের সময়ের লেখা বাক্সের বাইরে বেরিয়ে যাওয়াও ঠিক করা হয়েছে।",
@@ -19,6 +20,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v1.20: Witr tag corrected — shown as Wajib in the Hanafi madhab and Sunnah Mu'akkadah in other madhabs, not Nafl.",
       "v1.19: All prayer times added — Ishraq, Chasht (Duha), Awwabin, Witr and Tahajjud now show with start-end ranges in the prayer list and home card. The calculation method now follows the country automatically (Karachi in Bangladesh, Umm al-Qura in Saudi Arabia, ISNA in North America, etc.); a method you choose yourself stays. Choosing a city in another country shows times in that city's timezone.",
       "v1.18: After the sunrise prohibited time ends, the home card now shows Chasht (Duha) as the current prayer time until zawal, with its range and time left. Fajr still ends at sunrise, and prohibited windows show no prayer time running.",
       "v1.17: Fajr time fixed — Fajr now ends at sunrise, not at Dhuhr. Between sunrise and Dhuhr the home card shows that no prayer time is running, with the time left until Dhuhr begins. The midday (zawal) prohibited-time text no longer overflows its box.",

@@ -1,9 +1,10 @@
 {
-  "latestVersion": "1.23",
-  "versionCode": 35,
+  "latestVersion": "1.24",
+  "versionCode": 36,
   "releaseDate": "2026-12-26",
   "changelog": {
     "bn": [
+      "v1.24: কলিং এখন নিচের মাঝখানে বড় সবুজ বোতামে, সুন্দর সবুজ-সোনালি ডিজাইনে। চ্যাটে ইমোজি আর ছবি পাঠানো যাবে। কলিং খুললে ল্যাগ/ফ্রিজ হওয়ার সমস্যা ঠিক করা হয়েছে।",
       "v1.23: অ্যাপের ভেতরেই মেসেজ, অডিও কল ও ভিডিও কল। আলাদা লগইন লাগবে না — ইমেইল/Google লগইন করলেই চলবে। হোম স্ক্রিনে যোগাযোগ (মেসেজ · কল) বাটন; বন্ধুর ইমেইল দিয়ে অনুরোধ, তিনি গ্রহণ করলেই চ্যাট ও কল।",
       "v1.22: হোম কার্ডে এখন বর্তমান ওয়াক্ত বড় করে দেখাবে (সময়সীমা, বাকি সময় ও অগ্রগতিসহ), পরবর্তী নামাজ ছোট বাক্সে থাকবে। রাত ৮টা থেকে ভোর ৫টা পর্যন্ত শুভেচ্ছায় শুভ রাত্রি দেখাবে, মাঝরাতে শুভ সকাল আর নয়।",
       "v1.21: আজান বাজলে বন্ধ করুন বাটনে চাপ দিলেই আজান ও ভাইব্রেশন সঙ্গে সঙ্গে বন্ধ হবে — নোটিফিকেশন থেকেও, অ্যাপের ভেতরের বাটন থেকেও। একই ওয়াক্তের ডুপ্লিকেট অ্যালার্মে আজান আবার শুরু হবে না।",
@@ -23,6 +24,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v1.24: Calling is now the big green center button, emerald and gold design, chat emojis and photos, and the lag/freeze when opening Calling is fixed.",
       "v1.23: Messages, audio calls and video calls inside the app. No separate login — email/Google login unlocks them. Home tile: যোগাযোগ (মেসেজ · কল); add a friend by email, chat and calls open after they accept.",
       "v1.22: The home card now shows the current prayer time large (range, time left and progress), with the next prayer in the small box. The greeting now says Good Night from 8 PM to 5 AM, never Good Morning at midnight.",
       "v1.21: Pressing Stop while the azan plays now stops the sound and vibration immediately — from the notification and from the new in-app stop button. A duplicate alarm for the same prayer can no longer restart the azan.",

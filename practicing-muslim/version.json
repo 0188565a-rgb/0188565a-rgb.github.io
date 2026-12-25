@@ -1,9 +1,10 @@
 {
-  "latestVersion": "1.21",
-  "versionCode": 33,
-  "releaseDate": "2026-12-20",
+  "latestVersion": "1.22",
+  "versionCode": 34,
+  "releaseDate": "2026-12-26",
   "changelog": {
     "bn": [
+      "v1.22: হোম কার্ডে এখন বর্তমান ওয়াক্ত বড় করে দেখাবে (সময়সীমা, বাকি সময় ও অগ্রগতিসহ), পরবর্তী নামাজ ছোট বাক্সে থাকবে। রাত ৮টা থেকে ভোর ৫টা পর্যন্ত শুভেচ্ছায় শুভ রাত্রি দেখাবে, মাঝরাতে শুভ সকাল আর নয়।",
       "v1.21: আজান বাজলে বন্ধ করুন বাটনে চাপ দিলেই আজান ও ভাইব্রেশন সঙ্গে সঙ্গে বন্ধ হবে — নোটিফিকেশন থেকেও, অ্যাপের ভেতরের বাটন থেকেও। একই ওয়াক্তের ডুপ্লিকেট অ্যালার্মে আজান আবার শুরু হবে না।",
       "v1.20: বিতর নামাজের ট্যাগ ঠিক করা হয়েছে — হানাফি মাযহাবে ওয়াজিব, অন্য মাযহাবে সুন্নতে মুয়াক্কাদা দেখাবে; নফল নয়।",
       "v1.19: সব ওয়াক্ত যোগ হয়েছে — ইশরাক, চাশত, আওয়াবিন, বিতর ও তাহাজ্জুদ সময়সীমাসহ নামাজের তালিকায় ও হোম কার্ডে দেখাবে। যে দেশে অ্যাপ ব্যবহার করবেন, সেই দেশের হিসাবের পদ্ধতি নিজে থেকে বেছে নেবে (বাংলাদেশে করাচি, সৌদিতে উম্মুল কুরা, আমেরিকায় ISNA ইত্যাদি); নিজে পদ্ধতি বেছে নিলে সেটাই থাকবে। অন্য দেশের শহর বেছে নিলে সেই শহরের টাইমজোন অনুযায়ী সময় দেখাবে।",
@@ -21,6 +22,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v1.22: The home card now shows the current prayer time large (range, time left and progress), with the next prayer in the small box. The greeting now says Good Night from 8 PM to 5 AM, never Good Morning at midnight.",
       "v1.21: Pressing Stop while the azan plays now stops the sound and vibration immediately — from the notification and from the new in-app stop button. A duplicate alarm for the same prayer can no longer restart the azan.",
       "v1.20: Witr tag corrected — shown as Wajib in the Hanafi madhab and Sunnah Mu'akkadah in other madhabs, not Nafl.",
       "v1.19: All prayer times added — Ishraq, Chasht (Duha), Awwabin, Witr and Tahajjud now show with start-end ranges in the prayer list and home card. The calculation method now follows the country automatically (Karachi in Bangladesh, Umm al-Qura in Saudi Arabia, ISNA in North America, etc.); a method you choose yourself stays. Choosing a city in another country shows times in that city's timezone.",

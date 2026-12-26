@@ -1,9 +1,11 @@
 {
-  "latestVersion": "1.24",
-  "versionCode": 36,
+  "latestVersion": "2.0.1",
+  "versionCode": 38,
   "releaseDate": "2026-12-26",
   "changelog": {
     "bn": [
+      "v2.0.1: আগের ডিজাইন ফিরিয়ে আনা হয়েছে — হেডার, কার্ড, বোতাম সব আগের মতো। ব্যাক চাপলে আগের পর্দায় ফিরবে, একবারে অ্যাপ বন্ধ হবে না। কুরআন তেলাওয়াতের প্লেয়ার ঠিক করা হয়েছে, ৯৯ নাম, আমল ট্র্যাকার, বুকমার্ক ফিরেছে।",
+      "v2.0.0: অ্যাপ এখন পুরো নেটিভ — দ্রুত খুলবে, কলিংয়ে ল্যাগ থাকবে না। নিচের ৬টা বোতাম সমান মাপের, মাঝখানে কলিং। নামাজ, কুরআন, হেফজুল, কিবলা, তাসবীহ, মেসেজ-কল সব আগের মতোই।",
       "v1.24: কলিং এখন নিচের মাঝখানে বড় সবুজ বোতামে, সুন্দর সবুজ-সোনালি ডিজাইনে। চ্যাটে ইমোজি আর ছবি পাঠানো যাবে। কলিং খুললে ল্যাগ/ফ্রিজ হওয়ার সমস্যা ঠিক করা হয়েছে।",
       "v1.23: অ্যাপের ভেতরেই মেসেজ, অডিও কল ও ভিডিও কল। আলাদা লগইন লাগবে না — ইমেইল/Google লগইন করলেই চলবে। হোম স্ক্রিনে যোগাযোগ (মেসেজ · কল) বাটন; বন্ধুর ইমেইল দিয়ে অনুরোধ, তিনি গ্রহণ করলেই চ্যাট ও কল।",
       "v1.22: হোম কার্ডে এখন বর্তমান ওয়াক্ত বড় করে দেখাবে (সময়সীমা, বাকি সময় ও অগ্রগতিসহ), পরবর্তী নামাজ ছোট বাক্সে থাকবে। রাত ৮টা থেকে ভোর ৫টা পর্যন্ত শুভেচ্ছায় শুভ রাত্রি দেখাবে, মাঝরাতে শুভ সকাল আর নয়।",
@@ -24,6 +26,8 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v2.0.1: Original design restored — header, cards and buttons as before. Back returns to the previous screen instead of exiting. Quran tilawat player fixed; 99 Names, amal tracker and bookmarks are back.",
+      "v2.0.0: The app is now fully native — faster, no calling lag. Six equal bottom buttons with Calling in the middle. Prayer, Quran, Hefzul, Qibla, Tasbih, messages and calls as before.",
       "v1.24: Calling is now the big green center button, emerald and gold design, chat emojis and photos, and the lag/freeze when opening Calling is fixed.",
       "v1.23: Messages, audio calls and video calls inside the app. No separate login — email/Google login unlocks them. Home tile: যোগাযোগ (মেসেজ · কল); add a friend by email, chat and calls open after they accept.",
       "v1.22: The home card now shows the current prayer time large (range, time left and progress), with the next prayer in the small box. The greeting now says Good Night from 8 PM to 5 AM, never Good Morning at midnight.",

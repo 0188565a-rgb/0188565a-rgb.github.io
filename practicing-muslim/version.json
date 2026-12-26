@@ -1,9 +1,10 @@
 {
-  "latestVersion": "2.0.1",
-  "versionCode": 38,
+  "latestVersion": "2.0.2",
+  "versionCode": 39,
   "releaseDate": "2026-12-26",
   "changelog": {
     "bn": [
+      "v2.0.2: আপডেট এখন অ্যাপের ভেতরেই সরাসরি ডাউনলোড হবে — Google Drive অ্যাকাউন্ট বেছে নেওয়ার ঝামেলা আর নেই। ডাউনলোডের অগ্রগতি দেখা যাবে, শেষ হলেই ইনস্টল শুরু হবে।",
       "v2.0.1: আগের ডিজাইন ফিরিয়ে আনা হয়েছে — হেডার, কার্ড, বোতাম সব আগের মতো। ব্যাক চাপলে আগের পর্দায় ফিরবে, একবারে অ্যাপ বন্ধ হবে না। কুরআন তেলাওয়াতের প্লেয়ার ঠিক করা হয়েছে, ৯৯ নাম, আমল ট্র্যাকার, বুকমার্ক ফিরেছে।",
       "v2.0.0: অ্যাপ এখন পুরো নেটিভ — দ্রুত খুলবে, কলিংয়ে ল্যাগ থাকবে না। নিচের ৬টা বোতাম সমান মাপের, মাঝখানে কলিং। নামাজ, কুরআন, হেফজুল, কিবলা, তাসবীহ, মেসেজ-কল সব আগের মতোই।",
       "v1.24: কলিং এখন নিচের মাঝখানে বড় সবুজ বোতামে, সুন্দর সবুজ-সোনালি ডিজাইনে। চ্যাটে ইমোজি আর ছবি পাঠানো যাবে। কলিং খুললে ল্যাগ/ফ্রিজ হওয়ার সমস্যা ঠিক করা হয়েছে।",
@@ -26,6 +27,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v2.0.2: Updates now download directly inside the app — no Google Drive account picker. Progress is shown and installation starts when the download finishes.",
       "v2.0.1: Original design restored — header, cards and buttons as before. Back returns to the previous screen instead of exiting. Quran tilawat player fixed; 99 Names, amal tracker and bookmarks are back.",
       "v2.0.0: The app is now fully native — faster, no calling lag. Six equal bottom buttons with Calling in the middle. Prayer, Quran, Hefzul, Qibla, Tasbih, messages and calls as before.",
       "v1.24: Calling is now the big green center button, emerald and gold design, chat emojis and photos, and the lag/freeze when opening Calling is fixed.",
@@ -48,7 +50,7 @@
       "Added in-app update system and direct kitab downloads."
     ]
   },
-  "directDownloadUrl": "https://drive.google.com/uc?export=download&id=1P9yWCw7-7CkkKupLU3kNFXm3rH5OWUsL",
+  "directDownloadUrl": "https://drive.usercontent.google.com/download?id=1P9yWCw7-7CkkKupLU3kNFXm3rH5OWUsL&export=download&confirm=t",
   "telegramChannelUrl": "https://t.me/omarprivatebuilds",
   "forceUpdate": false
 }

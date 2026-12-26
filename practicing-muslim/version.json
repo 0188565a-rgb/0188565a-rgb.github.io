@@ -1,9 +1,10 @@
 {
-  "latestVersion": "2.0.2",
-  "versionCode": 39,
+  "latestVersion": "2.1.0",
+  "versionCode": 40,
   "releaseDate": "2026-12-26",
   "changelog": {
     "bn": [
+      "v2.1.0: v1.24-এর পুরো সিস্টেম হুবহু ফিরিয়ে আনা হয়েছে নেটিভ অ্যাপে — ডিজাইন, ব্যাক, তেলাওয়াত, হেফজুল সূচি, মাসিক-বাৎসরিক ট্র্যাকার, Google লগইন, ঘোষণার ইতিহাস, অফলাইন কুরআন ও কিতাব রিডার।",
       "v2.0.2: আপডেট এখন অ্যাপের ভেতরেই সরাসরি ডাউনলোড হবে — Google Drive অ্যাকাউন্ট বেছে নেওয়ার ঝামেলা আর নেই। ডাউনলোডের অগ্রগতি দেখা যাবে, শেষ হলেই ইনস্টল শুরু হবে।",
       "v2.0.1: আগের ডিজাইন ফিরিয়ে আনা হয়েছে — হেডার, কার্ড, বোতাম সব আগের মতো। ব্যাক চাপলে আগের পর্দায় ফিরবে, একবারে অ্যাপ বন্ধ হবে না। কুরআন তেলাওয়াতের প্লেয়ার ঠিক করা হয়েছে, ৯৯ নাম, আমল ট্র্যাকার, বুকমার্ক ফিরেছে।",
       "v2.0.0: অ্যাপ এখন পুরো নেটিভ — দ্রুত খুলবে, কলিংয়ে ল্যাগ থাকবে না। নিচের ৬টা বোতাম সমান মাপের, মাঝখানে কলিং। নামাজ, কুরআন, হেফজুল, কিবলা, তাসবীহ, মেসেজ-কল সব আগের মতোই।",
@@ -27,6 +28,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v2.1.0: The full v1.24 system restored exactly in the native app — design, back navigation, tilawat, Hefzul index, monthly/yearly tracker, Google sign-in, announcement history, offline Quran and kitab reader.",
       "v2.0.2: Updates now download directly inside the app — no Google Drive account picker. Progress is shown and installation starts when the download finishes.",
       "v2.0.1: Original design restored — header, cards and buttons as before. Back returns to the previous screen instead of exiting. Quran tilawat player fixed; 99 Names, amal tracker and bookmarks are back.",
       "v2.0.0: The app is now fully native — faster, no calling lag. Six equal bottom buttons with Calling in the middle. Prayer, Quran, Hefzul, Qibla, Tasbih, messages and calls as before.",
@@ -50,7 +52,7 @@
       "Added in-app update system and direct kitab downloads."
     ]
   },
-  "directDownloadUrl": "https://drive.usercontent.google.com/download?id=1P9yWCw7-7CkkKupLU3kNFXm3rH5OWUsL&export=download&confirm=t",
+  "directDownloadUrl": "https://practicing-muslim-download.practicing-muslim.workers.dev/PracticingMuslim-v2.1.0.apk",
   "telegramChannelUrl": "https://t.me/omarprivatebuilds",
   "forceUpdate": false
 }

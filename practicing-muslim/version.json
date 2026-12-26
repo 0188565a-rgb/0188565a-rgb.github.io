@@ -1,9 +1,10 @@
 {
-  "latestVersion": "2.1.3",
-  "versionCode": 43,
+  "latestVersion": "2.1.4",
+  "versionCode": 44,
   "releaseDate": "2026-12-26",
   "changelog": {
     "bn": [
+      "v2.1.4: কলিং বোতাম এখন অন্য সব বোতামের সমান মাপের। কলিংয়ে ঢুকলে শুধু কলিংয়ের পর্দাই দেখাবে — চ্যাট, আপডেট (স্ট্যাটাস ও চ্যানেল), কল ও সেটিংস ট্যাব, খোঁজা, গ্রুপ চ্যাট, রিঅ্যাকশন, উত্তর, ফরোয়ার্ড, তারকা, পিন, আর্কাইভসহ।",
       "v2.1.3: নেটিভ করার আগের v1.24 সংস্করণটাই হুবহু ফিরিয়ে আনা হয়েছে — ডিজাইন, বোতাম, ব্যাক, তেলাওয়াত, হেফজুল কুরআন, কলিং-মেসেজ সব আগের মতোই।",
       "v2.1.2: আপডেটের পরও ব্যানার থেকে যাওয়ার ভুল ঠিক — এখন আপডেট দিলেই ব্যানার চলে যাবে। হেডারের সাবটাইটেল পুরোটা দেখাবে, উপরের রং অ্যাপের সঙ্গে মিলবে, তেলাওয়াত প্লেয়ার সোয়াইপ করে সরানো যাবে, হেফজুল কুরআনে পুরো ৬১০ পৃষ্ঠা (১১৪ সূরা, ৩০ পারা) সোয়াইপে পৃষ্ঠা উল্টানোসহ।",
       "v2.1.1: হেডারে অ্যাপের নাম, হিজরি তারিখ ও তারিখের কার্ডে লেখা কেটে যাওয়া ঠিক করা হয়েছে — এখন পুরো লেখা দেখাবে। ইংরেজি তারিখে মাসের নাম বাংলায় দেখাবে। বাকি সব আগের মতোই।",
@@ -31,6 +32,7 @@
       "নতুন আপডেট সিস্টেম ও সরাসরি কিতাব ডাউনলোড সুবিধা যুক্ত করা হয়েছে।"
     ],
     "en": [
+      "v2.1.4: Calling button now same size as others. Opening Calling shows only the calling screen — Chats, Updates (status and channels), Calls and Settings tabs, search, group chat, reactions, replies, forwarding, starring, pinning and archiving.",
       "v2.1.3: The exact pre-native v1.24 version is back — design, buttons, back navigation, tilawat, Hefzul Quran, calling and messages exactly as before.",
       "v2.1.2: Fixed update banner staying after updating. Full header subtitle, status bar blends with app, swipe to dismiss tilawat player, complete 610-page Hefzul Quran (114 surahs, 30 paras) with swipe page turn.",
       "v2.1.1: Fixed truncated app name, Hijri date and date-card text in the header — full text now shows. Gregorian month name shows in Bengali. Everything else unchanged.",
@@ -58,7 +60,7 @@
       "Added in-app update system and direct kitab downloads."
     ]
   },
-  "directDownloadUrl": "https://practicing-muslim-download.practicing-muslim.workers.dev/PracticingMuslim-v2.1.3.apk",
+  "directDownloadUrl": "https://practicing-muslim-download.practicing-muslim.workers.dev/PracticingMuslim-v2.1.4.apk",
   "telegramChannelUrl": "https://t.me/omarprivatebuilds",
   "forceUpdate": false
 }
